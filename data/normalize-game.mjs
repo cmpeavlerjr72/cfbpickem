@@ -23,9 +23,38 @@ export function normalizeKickoff(date, timeValid) {
   return { date: espnIso(Date.parse(date) + TBD_SHIFT_MS), timeTbd: true };
 }
 
-export function normalizeTeam(competitor) {
+// Ranks: ESPN's per-game curatedRank is the AP poll all season. Once the CFP
+// committee has published (first poll ~early November), the app shows the
+// CFP Top 25 instead (owner request 2026-11-05). cfpRanks = { from, ranks }
+// from fetchCfpRanks(); it applies only to games kicking off at/after the
+// poll's release, so earlier weeks keep the AP rank they were played under.
+// A team missing from the CFP Top 25 is unranked, even if AP ranks it.
+export const RANKINGS_URL =
+  'https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings';
+
+/** Latest CFP poll for the season as { from: ms, ranks: Map<teamId, rank> }, or null. */
+export async function fetchCfpRanks(season) {
+  const res = await fetch(`${RANKINGS_URL}?dates=${season}`, {
+    headers: { 'user-agent': 'Mozilla/5.0', 'cache-control': 'no-cache' },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for CFP rankings`);
+  return parseCfpRanks(await res.json());
+}
+
+export function parseCfpRanks(json) {
+  const poll = (json.rankings ?? []).find((r) => r.type === 'cfp');
+  const from = Date.parse(poll?.date ?? '');
+  if (!poll || !Number.isFinite(from) || !poll.ranks?.length) return null;
+  const ranks = new Map();
+  for (const r of poll.ranks) {
+    if (r.team?.id && r.current >= 1 && r.current <= 25) ranks.set(String(r.team.id), r.current);
+  }
+  return ranks.size ? { from, ranks } : null;
+}
+
+export function normalizeTeam(competitor, cfp = null) {
   const t = competitor.team ?? {};
-  const rank = competitor.curatedRank?.current;
+  const rank = cfp ? cfp.ranks.get(String(t.id)) : competitor.curatedRank?.current;
   return {
     id: t.id ?? null,
     school: t.location ?? t.name ?? 'TBD',
@@ -41,7 +70,7 @@ export function normalizeTeam(competitor) {
   };
 }
 
-export function normalizeEvent(event, seasonType) {
+export function normalizeEvent(event, seasonType, cfpRanks = null) {
   const comp = event.competitions?.[0] ?? {};
   const competitors = comp.competitors ?? [];
   const home = competitors.find((c) => c.homeAway === 'home') ?? competitors[0];
@@ -49,6 +78,7 @@ export function normalizeEvent(event, seasonType) {
   const venue = comp.venue ?? {};
   const broadcasts = (comp.broadcasts ?? []).flatMap((b) => b.names ?? []);
   const kick = normalizeKickoff(event.date, comp.timeValid);
+  const cfp = cfpRanks && Date.parse(event.date) >= cfpRanks.from ? cfpRanks : null;
   return {
     id: event.id,
     date: kick.date,
@@ -66,7 +96,7 @@ export function normalizeEvent(event, seasonType) {
     },
     broadcast: broadcasts.length ? broadcasts.join(', ') : null,
     status: comp.status?.type?.name ?? 'STATUS_SCHEDULED',
-    home: home ? normalizeTeam(home) : null,
-    away: away ? normalizeTeam(away) : null,
+    home: home ? normalizeTeam(home, cfp) : null,
+    away: away ? normalizeTeam(away, cfp) : null,
   };
 }

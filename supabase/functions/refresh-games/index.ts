@@ -23,7 +23,7 @@
 //    lock-spreads' blind counters once hid a week of failures (2026-08-29).
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { espnIso, normalizeEvent, type NormalizedGame } from './normalize.ts';
+import { espnIso, fetchCfpRanks, normalizeEvent, type CfpRanks, type NormalizedGame } from './normalize.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WINDOW_BACK_MS = 1 * DAY_MS;
@@ -78,6 +78,24 @@ Deno.serve(async () => {
   const detail: Array<Record<string, unknown>> = [];
   let errors = 0;
 
+  // CFP Top 25 replaces AP ranks once published (normalize.ts). A failed
+  // rankings fetch falls back to AP for this run and is reported, not hidden.
+  const cfpBySeason = new Map<number, CfpRanks | null>();
+  const rankNotes: Record<string, unknown> = {};
+  for (const season of new Set([...targets.values()].map((t) => t.season))) {
+    try {
+      const cfp = await fetchCfpRanks(season);
+      cfpBySeason.set(season, cfp);
+      rankNotes[season] = cfp
+        ? { source: 'cfp', teams: cfp.ranks.size, from: new Date(cfp.from).toISOString() }
+        : { source: 'ap' };
+    } catch (err) {
+      cfpBySeason.set(season, null);
+      rankNotes[season] = { source: 'ap', cfp_error: err instanceof Error ? err.message : String(err) };
+      errors++;
+    }
+  }
+
   for (const t of targets.values()) {
     const d: Record<string, unknown> = {
       season: t.season, season_type: t.seasonType, espn_week: t.espnWeek,
@@ -94,7 +112,7 @@ Deno.serve(async () => {
       if (!res.ok) { d.action = 'skip_espn_http'; d.status = res.status; errors++; continue; }
       const json = await res.json();
       const games: NormalizedGame[] = ((json.events ?? []) as unknown[])
-        .map((e) => normalizeEvent(e, t.seasonType))
+        .map((e) => normalizeEvent(e, t.seasonType, cfpBySeason.get(t.season) ?? null))
         .filter((g) => g.id && g.date && Number.isFinite(Date.parse(g.date)));
       d.fetched = games.length;
       if (games.length === 0) { d.action = 'skip_espn_empty'; continue; }
@@ -168,6 +186,7 @@ Deno.serve(async () => {
     window: { from: windowFrom, to: windowTo },
     window_rows: windowRows?.length ?? 0,
     espn_weeks: targets.size,
+    ranks: rankNotes,
     errors,
     detail,
   });

@@ -45,4 +45,24 @@ for (const impl of [mjs, ts]) {
   }
 }
 for (const [ev] of cases) assert.deepEqual(mjs.normalizeEvent(ev, 2), ts.normalizeEvent(ev, 2));
+
+// CFP ranks override AP (curatedRank) only for games at/after the poll's release.
+const pollJson = {
+  rankings: [
+    { type: 'ap', date: '2026-11-01T07:00Z', ranks: [{ current: 1, team: { id: '8' } }] },
+    { type: 'cfp', date: '2026-11-03T08:00Z', ranks: [{ current: 3, team: { id: '8' } }] },
+  ],
+};
+for (const impl of [mjs, ts]) {
+  const cfp = impl.parseCfpRanks(pollJson);
+  assert.equal(cfp.ranks.get('8'), 3);
+  const after = impl.normalizeEvent(event('2026-11-07T17:00Z', true), 2, cfp);
+  assert.equal(after.away.rank, 3); // CFP rank applied
+  assert.equal(after.home.rank, null); // AP #7 but not in the CFP Top 25
+  const before = impl.normalizeEvent(event('2026-10-31T17:00Z', true), 2, cfp);
+  assert.equal(before.home.rank, 7); // pre-release game keeps AP
+  assert.equal(before.away.rank, null);
+  assert.equal(impl.parseCfpRanks({ rankings: [pollJson.rankings[0]] }), null);
+}
+console.log('OK - CFP rank override cases');
 console.log(`OK — ${cases.length} cases, both normalizers agree`);

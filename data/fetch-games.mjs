@@ -7,7 +7,7 @@ import { writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { splitWeekZero } from './split-week-zero.mjs';
-import { normalizeEvent } from './normalize-game.mjs'; // TBD kickoffs -> noon ET + timeTbd
+import { normalizeEvent, fetchCfpRanks } from './normalize-game.mjs'; // TBD kickoffs -> noon ET + timeTbd; CFP ranks
 
 const YEAR = process.argv[2] ? Number(process.argv[2]) : 2026;
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard';
@@ -24,6 +24,11 @@ async function fetchWeek(seasonType, week) {
 
 async function main() {
   const weeks = [];
+  // CFP Top 25 replaces AP ranks for games after its release (normalize-game.mjs).
+  const cfp = await fetchCfpRanks(YEAR);
+  console.log(cfp
+    ? `CFP rankings: ${cfp.ranks.size} teams, released ${new Date(cfp.from).toISOString()}`
+    : 'CFP rankings not published yet - using AP (curatedRank)');
   let calendarLabels = new Map();
 
   // Regular season: iterate weeks until ESPN returns no events.
@@ -42,7 +47,7 @@ async function main() {
       week,
       seasonType: 2,
       label: calendarLabels.get(`2-${week}`) ?? `Week ${week}`,
-      games: events.map((e) => normalizeEvent(e, 2)),
+      games: events.map((e) => normalizeEvent(e, 2, cfp)),
     });
     console.log(`Regular season week ${week}: ${events.length} games`);
   }
@@ -56,7 +61,7 @@ async function main() {
         week: 1,
         seasonType: 3,
         label: calendarLabels.get('3-1') ?? 'Postseason',
-        games: events.map((e) => normalizeEvent(e, 3)),
+        games: events.map((e) => normalizeEvent(e, 3, cfp)),
       });
       console.log(`Postseason: ${events.length} games`);
     }
