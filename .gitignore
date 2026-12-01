@@ -27,3 +27,6 @@ Thumbs.db
 
 # Static web export used only to render store screenshots
 mobile/web-build/
+
+# Local DB backups (real names + picks; never commit)
+backups/

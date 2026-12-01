@@ -1,11 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gamesJson from './data/games.json';
 import type { Game, SeasonData, WeekData } from './types';
 import { fetchWeekScoreboard } from './results';
 import { isPickLocked, pickLockAt } from './pool/locks';
 import { useWeekResults } from './live';
 import { spreadLockTime } from './pool/spreads';
-import type { CoverOdds, PickSide, PoolEntry, PoolProfile, PoolSettings, WeekSlate } from './pool/types';
+import { entryPickCount, slatePickCount } from './pool/scoring';
+import type {
+  CoverOdds,
+  PickSide,
+  PoolEntry,
+  PoolProfile,
+  PoolSettings,
+  TotalSide,
+  WeekSlate,
+} from './pool/types';
 import { DEFAULT_SETTINGS } from './pool/types';
 import { SupabasePoolStore, type PoolStore } from './pool/store';
 import { fetchCoverOddsForSlate } from './pool/kalshi';
@@ -188,22 +197,37 @@ export default function App({
   }, [slate, gamesById]);
 
   // Pre-lock, spreads float with the market: overlay ESPN's current lines
-  // for display (grading always uses the stored, locked numbers).
+  // for display (grading always uses the stored, locked numbers). Totals
+  // (over/under) lines do the same until a number is stamped into the slate
+  // -- for every pick type, since O/U picks don't depend on ATS vs SU -- and
+  // only for games that haven't kicked (a total still missing at kickoff
+  // means "no line": the pick is void).
   const [liveLines, setLiveLines] = useState<Record<string, number>>({});
+  const [liveTotals, setLiveTotals] = useState<Record<string, number>>({});
   useEffect(() => {
     setLiveLines({});
-    if (!slate || slate.pickType === 'su' || slate.spreadsLockedAt || slate.games.length === 0) return;
+    setLiveTotals({});
+    if (!slate || slate.games.length === 0) return;
+    const wantSpreads = slate.pickType !== 'su' && !slate.spreadsLockedAt;
+    const wantTotals = slate.games.some((g) => g.pickTotal && g.total == null);
+    if (!wantSpreads && !wantTotals) return;
     let cancelled = false;
     const load = async () => {
       if (document.hidden) return;
       const r = await fetchWeekScoreboard(season.season, week);
       if (cancelled) return;
       const lines: Record<string, number> = {};
+      const totals: Record<string, number> = {};
       for (const g of slate.games) {
         const s = r[g.gameId]?.odds?.spread;
-        if (s != null) lines[g.gameId] = s;
+        if (wantSpreads && s != null) lines[g.gameId] = s;
+        const t = r[g.gameId]?.odds?.overUnder;
+        if (g.pickTotal && g.total == null && t != null && r[g.gameId]?.state === 'pre') {
+          totals[g.gameId] = t;
+        }
       }
       setLiveLines(lines);
+      setLiveTotals(totals);
     };
     load();
     const timer = window.setInterval(load, 30 * 60_000);
@@ -214,14 +238,21 @@ export default function App({
   }, [slate, week, season.season]);
 
   const displaySlate = useMemo<WeekSlate | null>(() => {
-    if (!slate || Object.keys(liveLines).length === 0) return slate;
+    if (!slate || (Object.keys(liveLines).length === 0 && Object.keys(liveTotals).length === 0)) {
+      return slate;
+    }
     return {
       ...slate,
-      games: slate.games.map((g) =>
-        liveLines[g.gameId] != null ? { ...g, homeSpread: liveLines[g.gameId] } : g,
-      ),
+      games: slate.games.map((g) => {
+        let next = g;
+        if (liveLines[g.gameId] != null) next = { ...next, homeSpread: liveLines[g.gameId] };
+        if (next.pickTotal && next.total == null && liveTotals[g.gameId] != null) {
+          next = { ...next, total: liveTotals[g.gameId] };
+        }
+        return next;
+      }),
     };
-  }, [slate, liveLines]);
+  }, [slate, liveLines, liveTotals]);
 
   // Monday lock: if this (commissioner) browser is the first to notice the
   // deadline passed, snapshot ESPN's lines into the slate and stamp it
@@ -241,7 +272,14 @@ export default function App({
       if (cancelled) return;
       const games = slate.games.map((g) => {
         const s = r[g.gameId]?.odds?.spread;
-        return s != null ? { ...g, homeSpread: s } : g;
+        let next = s != null ? { ...g, homeSpread: s } : g;
+        // Freeze the O/U line with the spreads (fill only -- never change a
+        // stored number; never stamp a game that has already kicked).
+        const t = r[g.gameId]?.odds?.overUnder;
+        if (g.pickTotal && g.total == null && t != null && r[g.gameId]?.state === 'pre') {
+          next = { ...next, total: t };
+        }
+        return next;
       });
       handleSlateSave({
         ...slate,
@@ -249,6 +287,58 @@ export default function App({
         spreadsLockedAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       });
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slate, profile, week, gamesById]);
+
+  // Totals backfill (idempotent). The deployed lock-spreads Edge Function may
+  // predate totals and lock a slate without stamping them, SU slates have no
+  // spread lock at all, and a slate saved AFTER the Monday deadline needs its
+  // numbers stamped now. So whenever this commissioner's browser sees a slate
+  // past its spread-lock time with a `pickTotal` game still missing its total,
+  // it fills ONLY those nulls from ESPN -- never changing a stored number, and
+  // never for a game that has kicked (no line by kickoff = void). Skipped
+  // while the ATS lock effect above is due to run (it stamps totals itself).
+  const totalsBackfillAt = useRef<Record<string, number>>({});
+  useEffect(() => {
+    if (!profile.isCommissioner || !slate || slate.games.length === 0) return;
+    // ATS and not yet locked: still pre-deadline (totals float with the
+    // market) or the lock effect above is handling it.
+    if (slate.pickType !== 'su' && !slate.spreadsLockedAt) return;
+    const kicks = slate.games
+      .map((g) => gamesById.get(g.gameId)?.date)
+      .filter((d): d is string => !!d)
+      .sort();
+    if (kicks.length === 0) return;
+    if (!slate.spreadsLockedAt && Date.now() < spreadLockTime(kicks[0]).getTime()) return;
+    const missing = slate.games.filter((g) => {
+      if (!g.pickTotal || g.total != null) return false;
+      const kick = gamesById.get(g.gameId)?.date;
+      return !!kick && new Date(kick).getTime() > Date.now();
+    });
+    if (missing.length === 0) return;
+    // The slate object is replaced on every 60s refresh; don't hit ESPN that
+    // often for a line that may simply not be posted yet.
+    const key = `${slate.season}:${slate.seasonType}:${slate.week}`;
+    if (Date.now() - (totalsBackfillAt.current[key] ?? 0) < 5 * 60_000) return;
+    totalsBackfillAt.current[key] = Date.now();
+    let cancelled = false;
+    (async () => {
+      const r = await fetchWeekScoreboard(season.season, week);
+      if (cancelled) return;
+      let filled = 0;
+      const games = slate.games.map((g) => {
+        if (!g.pickTotal || g.total != null) return g;
+        const t = r[g.gameId]?.odds?.overUnder;
+        if (t == null || r[g.gameId]?.state !== 'pre') return g;
+        filled++;
+        return { ...g, total: t };
+      });
+      if (filled === 0) return;
+      handleSlateSave({ ...slate, games, updatedAt: new Date().toISOString() });
     })();
     return () => {
       cancelled = true;
@@ -275,6 +365,7 @@ export default function App({
         playerId: activeProfile.playerId,
         playerName: activeProfile.playerName,
         picks: {},
+        totals: {},
         tiebreaker: null,
         updatedAt: '',
       }
@@ -311,6 +402,21 @@ export default function App({
     });
   };
 
+  const handleTotal = (gameId: string, side: TotalSide) => {
+    const game = gamesById.get(gameId);
+    if (!game || !slate?.published) return;
+    if (!slate.games.some((g) => g.gameId === gameId && g.pickTotal)) return;
+    // Same lock as the side pick: the `<gameId>:ou` key locks (and reveals)
+    // with its game, server-side too.
+    if (!overriding && lockedGameIds.has(gameId)) return;
+    saveActiveEntry((entry) => {
+      const totals = { ...(entry.totals ?? {}) };
+      if (totals[gameId] === side) delete totals[gameId];
+      else totals[gameId] = side;
+      return { ...entry, totals };
+    });
+  };
+
   const handleTiebreaker = (home: number | null, away: number | null) => {
     if (!overriding && tiebreakerLocked) return;
     saveActiveEntry((entry) => ({
@@ -335,11 +441,12 @@ export default function App({
     });
   };
 
-  const slateGameIds = slate?.published ? slate.games.map((g) => g.gameId) : [];
-  const pickedCount = slateGameIds.filter((id) => activeEntry.picks[id]).length;
-  const allPicked = slateGameIds.length > 0 && pickedCount === slateGameIds.length;
+  // Progress counts every pick on the sheet: side picks plus O/U picks.
+  const totalPicks = slate?.published ? slatePickCount(slate) : 0;
+  const pickedCount = slate?.published ? entryPickCount(slate, activeEntry) : 0;
+  const allPicked = totalPicks > 0 && pickedCount === totalPicks;
   const tiebreakerSet = activeEntry.tiebreaker != null;
-  const showPickBar = tab === 'picks' && slateGameIds.length > 0;
+  const showPickBar = tab === 'picks' && totalPicks > 0;
 
   return (
     <div className={`app${showPickBar ? '' : ' no-pick-bar'}`}>
@@ -468,6 +575,7 @@ export default function App({
               nextLockAt={nextLockAt}
               overriding={overriding}
               onPick={handlePick}
+              onTotal={handleTotal}
               onTiebreaker={handleTiebreaker}
             />
           </>
@@ -533,14 +641,14 @@ export default function App({
           <div className="pick-bar-inner">
             <div className="pick-progress">
               <span className="pick-count">
-                {pickedCount} of {slateGameIds.length} picks
+                {pickedCount} of {totalPicks} picks
                 {tiebreakerSet ? ' · TB in' : ' · TB missing'}
               </span>
               <div className="pick-meter">
                 <div
                   className="pick-meter-fill"
                   style={{
-                    width: `${(pickedCount / Math.max(slateGameIds.length, 1)) * 100}%`,
+                    width: `${(pickedCount / Math.max(totalPicks, 1)) * 100}%`,
                   }}
                 />
               </div>
@@ -553,7 +661,7 @@ export default function App({
                 alert(
                   allPicked && tiebreakerSet
                     ? `Sheet complete — ${pickedCount} picks + tiebreaker in for ${week.label}! 🔒`
-                    : `${pickedCount}/${slateGameIds.length} picks saved${tiebreakerSet ? '' : ' — don’t forget the tiebreaker'}. ${settings.pickLock === 'saturday_noon' ? 'Saturday games stay open until noon ET Saturday (other games until they kick off)' : 'Each game stays open until it kicks off'}, so you can still fill in the rest.`,
+                    : `${pickedCount}/${totalPicks} picks saved${tiebreakerSet ? '' : ' — don’t forget the tiebreaker'}. ${settings.pickLock === 'saturday_noon' ? 'Saturday games stay open until noon ET Saturday (other games until they kick off)' : 'Each game stays open until it kicks off'}, so you can still fill in the rest.`,
                 )
               }
             >

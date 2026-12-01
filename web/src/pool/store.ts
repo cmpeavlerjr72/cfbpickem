@@ -2,7 +2,15 @@
 // multi-user backend; LocalPoolStore remains as the offline/dev fallback
 // when web/.env.local has no Supabase credentials.
 
-import type { PoolEntry, PoolProfile, PoolSettings, RosterMember, WeekSlate } from './types';
+import type {
+  PickSide,
+  PoolEntry,
+  PoolProfile,
+  PoolSettings,
+  RosterMember,
+  TotalSide,
+  WeekSlate,
+} from './types';
 import { DEFAULT_SETTINGS } from './types';
 import { supabase } from './supabase';
 
@@ -40,6 +48,55 @@ export interface PoolStore {
 
   /** Commissioner only: mark a member paid / unpaid (RLS-enforced). */
   setDuesPaid(playerId: string, paid: boolean): Promise<void>;
+}
+
+// ---------------------------------------------------------------------------
+// Totals (over/under) picks ride INSIDE the persisted picks map under the key
+// `<gameId>:ou`, so the server's per-key lock (enforce_pick_locks) and per-key
+// reveal (week_entries) cover them with the same mechanism as side picks —
+// one game, one lock instant, one reveal instant. These two helpers are the
+// only place that knows the encoding; everything above the store sees clean
+// `picks` (PickSide only) and `totals`.
+
+const TOTAL_KEY_SUFFIX = ':ou';
+
+/** Persisted picks map -> { side picks, totals picks }. Unknown values are dropped. */
+export function splitStoredPicks(raw: Record<string, string> | null | undefined): {
+  picks: Record<string, PickSide>;
+  totals: Record<string, TotalSide>;
+} {
+  const picks: Record<string, PickSide> = {};
+  const totals: Record<string, TotalSide> = {};
+  for (const [key, value] of Object.entries(raw ?? {})) {
+    if (key.endsWith(TOTAL_KEY_SUFFIX)) {
+      if (value === 'over' || value === 'under') {
+        totals[key.slice(0, -TOTAL_KEY_SUFFIX.length)] = value;
+      }
+    } else if (value === 'home' || value === 'away') {
+      picks[key] = value;
+    }
+  }
+  return { picks, totals };
+}
+
+/** { side picks, totals picks } -> the single persisted picks map. */
+export function mergeStoredPicks(
+  picks: Record<string, PickSide>,
+  totals: Record<string, TotalSide> | null | undefined,
+): Record<string, string> {
+  const out: Record<string, string> = { ...picks };
+  for (const [gameId, side] of Object.entries(totals ?? {})) {
+    out[`${gameId}${TOTAL_KEY_SUFFIX}`] = side;
+  }
+  return out;
+}
+
+/** Normalize an entry read from storage (legacy rows have no `totals`). */
+function fromStored(entry: PoolEntry): PoolEntry {
+  return {
+    ...entry,
+    ...splitStoredPicks({ ...(entry.picks ?? {}), ...mergeStoredPicks({}, entry.totals) }),
+  };
 }
 
 const profileKey = 'cfb-pickem:pool:profile';
@@ -96,7 +153,7 @@ class LocalPoolStore implements PoolStore {
 
   async getEntries(season: number, seasonType: number, week: number): Promise<PoolEntry[]> {
     const map = readJson<Record<string, PoolEntry>>(entriesKey(season, seasonType, week));
-    return map ? Object.values(map) : [];
+    return map ? Object.values(map).map(fromStored) : [];
   }
 
   async saveEntry(
@@ -107,7 +164,12 @@ class LocalPoolStore implements PoolStore {
   ): Promise<void> {
     const key = entriesKey(season, seasonType, week);
     const map = readJson<Record<string, PoolEntry>>(key) ?? {};
-    map[entry.playerId] = entry;
+    // Same on-disk shape as the server row: totals merged into picks.
+    const { totals, ...rest } = entry;
+    map[entry.playerId] = {
+      ...rest,
+      picks: mergeStoredPicks(entry.picks, totals) as PoolEntry['picks'],
+    } as PoolEntry;
     writeJson(key, map);
   }
 
@@ -155,6 +217,8 @@ export function newPlayerId(): string {
 interface SlateRow {
   games: WeekSlate['games'];
   pick_type: string;
+  /** Absent only if the 20261202000000 migration hasn't been pushed yet. */
+  standings?: string;
   published: boolean;
   spreads_locked_at: string | null;
   updated_at: string;
@@ -164,7 +228,8 @@ interface WeekEntryRow {
   player_id: string;
   player_name: string;
   real_name: string | null;
-  picks: PoolEntry['picks'] | null;
+  /** Side picks and `<gameId>:ou` totals picks in one map — see splitStoredPicks. */
+  picks: Record<string, string> | null;
   tiebreaker: PoolEntry['tiebreaker'];
   updated_at: string;
 }
@@ -236,14 +301,23 @@ export class SupabasePoolStore implements PoolStore {
   }
 
   async getSlate(season: number, seasonType: number, week: number): Promise<WeekSlate | null> {
-    const { data, error } = await this.db
-      .from('slates')
-      .select('games, pick_type, published, spreads_locked_at, updated_at')
-      .eq('pool_id', this.poolId)
-      .eq('season', season)
-      .eq('season_type', seasonType)
-      .eq('week', week)
-      .maybeSingle<SlateRow>();
+    const read = (columns: string) =>
+      this.db
+        .from('slates')
+        .select(columns)
+        .eq('pool_id', this.poolId)
+        .eq('season', season)
+        .eq('season_type', seasonType)
+        .eq('week', week)
+        .maybeSingle<SlateRow>();
+    let { data, error } = await read(
+      'games, pick_type, standings, published, spreads_locked_at, updated_at',
+    );
+    // 42703 = undefined column: the slates.standings migration isn't live yet.
+    // Read without it rather than blanking every slate in the app.
+    if (error?.code === '42703') {
+      ({ data, error } = await read('games, pick_type, published, spreads_locked_at, updated_at'));
+    }
     if (error || !data) return null;
     return {
       season,
@@ -251,6 +325,7 @@ export class SupabasePoolStore implements PoolStore {
       week,
       games: data.games ?? [],
       pickType: data.pick_type === 'su' ? 'su' : 'ats',
+      standings: data.standings === 'postseason' ? 'postseason' : 'regular',
       published: data.published,
       spreadsLockedAt: data.spreads_locked_at,
       updatedAt: data.updated_at,
@@ -266,6 +341,7 @@ export class SupabasePoolStore implements PoolStore {
         week: slate.week,
         games: slate.games,
         pick_type: slate.pickType ?? 'ats',
+        standings: slate.standings ?? 'regular',
         published: slate.published,
         spreads_locked_at: slate.spreadsLockedAt,
       },
@@ -286,7 +362,7 @@ export class SupabasePoolStore implements PoolStore {
       playerId: row.player_id,
       playerName: row.player_name,
       realName: row.real_name,
-      picks: row.picks ?? {},
+      ...splitStoredPicks(row.picks),
       tiebreaker: row.tiebreaker,
       updatedAt: row.updated_at,
     }));
@@ -305,7 +381,7 @@ export class SupabasePoolStore implements PoolStore {
         season_type: seasonType,
         week,
         player_id: entry.playerId,
-        picks: entry.picks,
+        picks: mergeStoredPicks(entry.picks, entry.totals),
         tiebreaker: entry.tiebreaker,
       },
       { onConflict: 'pool_id,season,season_type,week,player_id' },

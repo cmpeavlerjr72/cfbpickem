@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Game, WeekData } from '../types';
 import type { WeekResults } from '../results';
-import type { PickSide, PoolEntry, WeekSlate } from '../pool/types';
+import type { PickSide, PoolEntry, TotalSide, WeekSlate } from '../pool/types';
 import { spreadLockTime } from '../pool/spreads';
 import { pickLockAt } from '../pool/locks';
 import type { PickLockMode } from '../pool/types';
@@ -31,6 +31,7 @@ interface PickSheetProps {
   nextLockAt: Date | null;
   overriding: boolean;
   onPick: (gameId: string, side: PickSide) => void;
+  onTotal: (gameId: string, side: TotalSide) => void;
   onTiebreaker: (home: number | null, away: number | null) => void;
 }
 
@@ -46,6 +47,7 @@ export function PickSheet({
   nextLockAt,
   overriding,
   onPick,
+  onTotal,
   onTiebreaker,
 }: PickSheetProps) {
   const gamesById = useMemo(() => {
@@ -123,8 +125,9 @@ export function PickSheet({
   const lockedCount = slateGames.filter((x) => lockedGameIds.has(x.game.id)).length;
   const allLocked = slateGames.length > 0 && lockedCount === slateGames.length;
 
+  const hasTotals = slateGames.some((x) => x.sg.pickTotal);
   const linesFloating =
-    slate.pickType !== 'su' && !slate.spreadsLockedAt && slateGames.length > 0
+    (slate.pickType !== 'su' || hasTotals) && !slate.spreadsLockedAt && slateGames.length > 0
       ? Date.now() < spreadLockTime(slateGames[0].game.date).getTime()
       : false;
   const lockLabel = linesFloating
@@ -176,7 +179,12 @@ export function PickSheet({
       )}
       {linesFloating && (
         <div className="lines-note">
-          Spreads shown are live market numbers — they lock for good on {lockLabel}.
+          {slate.pickType === 'su'
+            ? 'Over/under lines'
+            : hasTotals
+              ? 'Spreads and over/under lines'
+              : 'Spreads'}{' '}
+          shown are live market numbers — they lock for good on {lockLabel}.
         </div>
       )}
       {dayGroups.map((group) => (
@@ -192,8 +200,10 @@ export function PickSheet({
                 result={results[game.id]}
                 locked={overriding ? false : lockedGameIds.has(game.id)}
                 pickedSide={entry.picks[game.id] ?? null}
+                pickedTotal={entry.totals?.[game.id] ?? null}
                 coverOdds={coverOdds?.[game.id] ?? null}
                 onPick={onPick}
+                onTotal={onTotal}
               />
             ))}
           </div>

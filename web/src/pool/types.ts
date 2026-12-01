@@ -19,7 +19,25 @@ export interface SlateGame {
   homeSpread: number;
   /** The College GameDay game — players guess its final score as the tiebreaker. */
   isTiebreaker: boolean;
+  /**
+   * Commissioner flagged this game for an over/under (totals) pick too.
+   * Absent on legacy slates = no totals pick.
+   */
+  pickTotal?: boolean;
+  /**
+   * The LOCKED over/under line (ESPN's total, frozen at the Monday spread
+   * lock, or backfilled by the commissioner's browser afterwards). Null/absent
+   * = not locked yet (clients overlay the live ESPN total for display); still
+   * null at kickoff = no line, and the totals pick is void.
+   */
+  total?: number | null;
 }
+
+/** Over/under pick on a game's total points. */
+export type TotalSide = 'over' | 'under';
+
+/** Which standings table a week feeds. */
+export type StandingsPhase = 'regular' | 'postseason';
 
 /** The commissioner's weekly slate (any number of games they choose). */
 export interface WeekSlate {
@@ -29,6 +47,11 @@ export interface WeekSlate {
   games: SlateGame[];
   /** Stamped from pool settings at save time; absent on legacy slates = ATS. */
   pickType?: PickType;
+  /**
+   * Which standings this week counts toward, stamped at save like pickType so
+   * nothing historical is rewritten. Absent = 'regular'.
+   */
+  standings?: StandingsPhase;
   /** Once published, spreads are frozen (they're the Monday lines). */
   published: boolean;
   /** Set when the slate is published. */
@@ -55,6 +78,13 @@ export interface PoolEntry {
   realName?: string | null;
   /** gameId -> side picked to cover. */
   picks: Record<string, PickSide>;
+  /**
+   * gameId -> over/under pick, for slate games with `pickTotal`. Persisted
+   * inside the same `entries.picks` jsonb under the key `<gameId>:ou` (so the
+   * server's per-key lock + reveal covers it); store.ts splits/merges it so
+   * nothing above the store ever sees a `:ou` key.
+   */
+  totals: Record<string, TotalSide>;
   tiebreaker: TiebreakerGuess | null;
   updatedAt: string;
 }
@@ -130,4 +160,9 @@ export function formatSpread(spread: number): string {
 
 function trimNum(n: number): string {
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+
+/** "51.5" / "48" — an over/under line. */
+export function formatTotal(total: number): string {
+  return trimNum(total);
 }

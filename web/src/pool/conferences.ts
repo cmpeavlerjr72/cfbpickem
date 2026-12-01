@@ -143,3 +143,19 @@ export function buildGameSections(games: Game[]): GameSection[] {
   add(OTHER_KEY, 'Other / Independents');
   return sections;
 }
+
+/** ESPN conference ids of the Power 4: ACC, Big 12, Big Ten, SEC. */
+const POWER_FOUR = new Set(
+  CONFERENCES.filter((c) => c.power).map((c) => c.id),
+);
+
+/**
+ * Both teams play in a Power 4 conference — e.g. a P4 conference title game,
+ * where both sides share the conference. Used by the slate builder's
+ * "Add O/U to Power 4 games" helper.
+ */
+export function isPowerFourGame(game: Game): boolean {
+  return [game.home, game.away].every(
+    (t) => t?.conferenceId != null && POWER_FOUR.has(String(t.conferenceId)),
+  );
+}

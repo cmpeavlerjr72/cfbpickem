@@ -2,7 +2,15 @@
 // so the same code works against local data now and Supabase rows later.
 
 import type { GameResult } from '../results';
-import type { PickSide, PoolEntry, PoolSettings, SlateGame, WeekSlate } from './types';
+import type {
+  PickSide,
+  PoolEntry,
+  PoolSettings,
+  SlateGame,
+  StandingsPhase,
+  TotalSide,
+  WeekSlate,
+} from './types';
 
 export type AtsGrade = 'win' | 'loss' | 'push' | 'pending' | 'void';
 
@@ -27,6 +35,49 @@ export function gradeAts(
   return (side === 'home') === margin > 0 ? 'win' : 'loss';
 }
 
+/**
+ * Points over the line: > 0 over, < 0 under, 0 push. Null before any score or
+ * when there is no line. Usable live (partial scores) and for finals.
+ */
+export function totalMargin(total: number | null | undefined, result: GameResult): number | null {
+  if (total == null || result.homeScore == null || result.awayScore == null) return null;
+  return result.homeScore + result.awayScore - total;
+}
+
+/**
+ * Grade an over/under pick against the slate game's LOCKED total. A game with
+ * no total by kickoff has no line to grade against: once it has started the
+ * pick is void (0 points, not counted); before that it is still pending (the
+ * line may yet be stamped).
+ */
+export function gradeTotal(
+  side: TotalSide,
+  slateGame: SlateGame,
+  result: GameResult | undefined | null,
+): AtsGrade {
+  if (slateGame.total == null) return result && result.state !== 'pre' ? 'void' : 'pending';
+  if (!result || !result.completed) return 'pending';
+  const margin = totalMargin(slateGame.total, result);
+  if (margin == null) return 'void'; // canceled / no score
+  if (margin === 0) return 'push';
+  return (side === 'over') === margin > 0 ? 'win' : 'loss';
+}
+
+/** Picks a full sheet has: one side pick per slate game + one per totals game. */
+export function slatePickCount(slate: WeekSlate): number {
+  return slate.games.length + slate.games.filter((g) => g.pickTotal).length;
+}
+
+/** How many of `slate`'s picks this entry has made (side + totals). */
+export function entryPickCount(slate: WeekSlate, entry: PoolEntry): number {
+  let n = 0;
+  for (const g of slate.games) {
+    if (entry.picks[g.gameId]) n++;
+    if (g.pickTotal && entry.totals?.[g.gameId]) n++;
+  }
+  return n;
+}
+
 export interface EntryScore {
   entry: PoolEntry;
   points: number;
@@ -34,6 +85,12 @@ export interface EntryScore {
   losses: number;
   pushes: number;
   pending: number;
+  /**
+   * Per-game grade of each totals (over/under) pick, keyed by gameId. Its
+   * wins/losses/pushes/pending are already folded into the counts above — a
+   * totals pick is worth exactly what a side pick is worth.
+   */
+  totalGrades: Record<string, AtsGrade>;
   /**
    * Tiebreaker distance: |guessed total − actual total| of the GameDay game.
    * Null until that game is final or if the player didn't guess.
@@ -126,14 +183,25 @@ export function scoreWeek(
     let losses = 0;
     let pushes = 0;
     let pending = 0;
-    for (const slateGame of slate.games) {
-      const side = entry.picks[slateGame.gameId];
-      if (!side) continue;
-      const grade = gradeAts(side, slateGame, results[slateGame.gameId]);
+    const totalGrades: Record<string, AtsGrade> = {};
+    const tally = (grade: AtsGrade) => {
       if (grade === 'win') wins++;
       else if (grade === 'loss') losses++;
       else if (grade === 'push') pushes++;
       else if (grade === 'pending') pending++;
+    };
+    for (const slateGame of slate.games) {
+      const result = results[slateGame.gameId];
+      const side = entry.picks[slateGame.gameId];
+      if (side) tally(gradeAts(side, slateGame, result));
+      // Only games the commissioner flagged — a stray totals key for any other
+      // game is ignored, never scored.
+      const ou = slateGame.pickTotal ? entry.totals?.[slateGame.gameId] : undefined;
+      if (ou) {
+        const grade = gradeTotal(ou, slateGame, result);
+        totalGrades[slateGame.gameId] = grade;
+        tally(grade);
+      }
     }
     let tiebreakerError: number | null = null;
     let tbWinnerCorrect: boolean | null = null;
@@ -164,6 +232,7 @@ export function scoreWeek(
       losses,
       pushes,
       pending,
+      totalGrades,
       tiebreakerError,
       tbWinnerCorrect,
       tbWinnerScoreError,
@@ -230,10 +299,23 @@ export function countsTowardSeason(week: ScoredWeek): boolean {
   return week.slate.week !== 0;
 }
 
-export function seasonStandings(weeks: ScoredWeek[]): SeasonRow[] {
+/** Which standings table a week feeds (stamped on the slate; absent = regular). */
+export function standingsPhase(week: ScoredWeek): StandingsPhase {
+  return week.slate.standings === 'postseason' ? 'postseason' : 'regular';
+}
+
+/**
+ * Season table for one phase: regular-season standings = 'regular' weeks
+ * (Week 0 excluded, as ever); postseason standings = 'postseason' weeks only.
+ * Week 0 never counts toward either.
+ */
+export function seasonStandings(
+  weeks: ScoredWeek[],
+  phase: StandingsPhase = 'regular',
+): SeasonRow[] {
   const rows = new Map<string, SeasonRow>();
   for (const wk of weeks) {
-    if (!countsTowardSeason(wk)) continue;
+    if (!countsTowardSeason(wk) || standingsPhase(wk) !== phase) continue;
     for (const s of wk.scores) {
       let row = rows.get(s.entry.playerId);
       if (!row) {
@@ -279,4 +361,23 @@ export function seasonStandings(weeks: ScoredWeek[]): SeasonRow[] {
     prev = r;
   });
   return list;
+}
+
+/**
+ * Default "counts toward" for a slate that has never been saved: postseason
+ * for ESPN's postseason (seasonType 3) or a week whose first kickoff falls in
+ * December or January (ET) — conference championship week onward — else
+ * regular. Saved slates carry their own stamp; this never rewrites one.
+ */
+export function defaultStandingsPhase(
+  seasonType: number,
+  firstKickIso: string | null,
+): StandingsPhase {
+  if (seasonType === 3) return 'postseason';
+  if (!firstKickIso) return 'regular';
+  const month = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    month: 'numeric',
+  }).format(new Date(firstKickIso));
+  return month === '12' || month === '1' ? 'postseason' : 'regular';
 }

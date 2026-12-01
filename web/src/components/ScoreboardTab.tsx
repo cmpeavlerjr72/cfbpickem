@@ -18,9 +18,12 @@ import type {
   PickSide,
   PoolEntry,
   SlateGame,
+  TotalSide,
   WeekSlate,
 } from '../pool/types';
-import { coverMargin, gradeAts } from '../pool/scoring';
+import { formatTotal } from '../pool/types';
+import type { AtsGrade } from '../pool/scoring';
+import { coverMargin, gradeAts, gradeTotal, totalMargin } from '../pool/scoring';
 import { AtsGameCard } from './AtsGameCard';
 import type { GamecastSituation } from '../gamecast';
 import { FieldStrip, LiveGamePanel, type TeamBits } from './LiveGamecast';
@@ -161,6 +164,7 @@ export function ScoreboardTab({
               locked={isPickLocked(game, result, pickLock)}
               readOnly
               pickedSide={myEntry?.picks[game.id] ?? null}
+              pickedTotal={myEntry?.totals?.[game.id] ?? null}
               coverOdds={coverOdds[game.id] ?? null}
             />
             {live && (
@@ -271,6 +275,8 @@ interface GridColumn {
   started: boolean;
   /** Home cover margin, live or final (null before any score). */
   margin: number | null;
+  /** Points over the O/U line, live or final (null: no O/U, no line, or no score). */
+  ouMargin: number | null;
 }
 
 /** Short, always-safe text identity for a team — never rely on the logo alone. */
@@ -292,6 +298,41 @@ function pickTone(side: PickSide, col: GridColumn): PickTone {
     return (side === 'home') === col.margin > 0 ? 'ahead' : 'behind';
   }
   return 'neutral';
+}
+
+function totalTone(side: TotalSide, col: GridColumn): PickTone {
+  const grade: AtsGrade = gradeTotal(side, col.sg, col.result);
+  if (grade === 'win') return 'win';
+  if (grade === 'loss') return 'loss';
+  if (grade === 'push') return 'push';
+  if (grade === 'void') return 'neutral';
+  if (col.started && col.ouMargin != null) {
+    if (col.ouMargin === 0) return 'push';
+    return (side === 'over') === col.ouMargin > 0 ? 'ahead' : 'behind';
+  }
+  return 'neutral';
+}
+
+/**
+ * The O/U pick, as a corner tag on the same cell as the side pick: "O" / "U"
+ * tinted by its own grade (plus ✓ ✗ = once final), so one game stays one
+ * column. A void pick (no line by kickoff) is struck through.
+ */
+function OuTag({ side, col, playerName }: { side: TotalSide; col: GridColumn; playerName: string }) {
+  const tone = totalTone(side, col);
+  const voided = gradeTotal(side, col.sg, col.result) === 'void';
+  const glyph = col.final ? (TONE_GLYPH[tone] ?? '') : '';
+  const word = voided ? 'void (no line)' : TONE_WORD[tone];
+  const line = col.sg.total != null ? ` ${formatTotal(col.sg.total)}` : '';
+  return (
+    <span
+      className={`pg-ou ${tone}${voided ? ' void' : ''}`}
+      title={`${playerName}: ${side === 'over' ? 'Over' : 'Under'}${line}${word ? ` · ${word}` : ''}`}
+    >
+      {side === 'over' ? 'O' : 'U'}
+      {glyph}
+    </span>
+  );
 }
 
 const TONE_WORD: Record<PickTone, string> = {
@@ -364,6 +405,7 @@ function PicksGrid({
       final: !!result?.completed,
       started: !!result && result.state !== 'pre',
       margin: result ? coverMargin(sg.homeSpread, result) : null,
+      ouMargin: result && sg.pickTotal ? totalMargin(sg.total, result) : null,
     };
   });
 
@@ -411,10 +453,19 @@ function PicksGrid({
                     }`}
                     title={`${col.game.away?.school ?? away} at ${
                       col.game.home?.school ?? home
-                    }${state}${col.sg.isTiebreaker ? ' · GameDay tiebreaker' : ''}`}
+                    }${state}${col.sg.isTiebreaker ? ' · GameDay tiebreaker' : ''}${
+                      col.sg.pickTotal
+                        ? ` · O/U ${col.sg.total != null ? formatTotal(col.sg.total) : 'no line yet'}`
+                        : ''
+                    }`}
                   >
                     <span className="pg-col-team">{away}</span>
                     <span className="pg-col-team pg-col-home">{home}</span>
+                    {col.sg.pickTotal && (
+                      <span className="pg-col-ou">
+                        O/U {col.sg.total != null ? formatTotal(col.sg.total) : '—'}
+                      </span>
+                    )}
                   </th>
                 );
               })}
@@ -438,13 +489,16 @@ function PicksGrid({
               let wins = 0;
               let losses = 0;
               let pushes = 0;
-              for (const col of cols) {
-                const side = entry.picks[col.game.id];
-                if (!side) continue;
-                const grade = gradeAts(side, col.sg, col.result);
+              const tally = (grade: AtsGrade) => {
                 if (grade === 'win') wins++;
                 else if (grade === 'loss') losses++;
                 else if (grade === 'push') pushes++;
+              };
+              for (const col of cols) {
+                const side = entry.picks[col.game.id];
+                if (side) tally(gradeAts(side, col.sg, col.result));
+                const ou = col.sg.pickTotal ? entry.totals?.[col.game.id] : undefined;
+                if (ou) tally(gradeTotal(ou, col.sg, col.result));
               }
               const played = wins + losses + pushes;
               const record = pushes > 0 ? `${wins}-${losses}-${pushes}` : `${wins}-${losses}`;
@@ -462,10 +516,15 @@ function PicksGrid({
                   </th>
                   {cols.map((col) => {
                     const side = entry.picks[col.game.id];
+                    const ou = col.sg.pickTotal ? entry.totals?.[col.game.id] : undefined;
+                    const ouTag = ou ? (
+                      <OuTag side={ou} col={col} playerName={entry.playerName} />
+                    ) : null;
                     if (!side) {
-                      const known = seesAll || col.kicked;
+                      const known = seesAll || col.kicked || !!ou;
                       return (
                         <td key={col.game.id} className={`pg-cell${known ? ' empty' : ' hidden'}`}>
+                          {ouTag}
                           {known ? (
                             <span
                               className="pg-empty"
@@ -499,6 +558,7 @@ function PicksGrid({
                             {glyph}
                           </span>
                         )}
+                        {ouTag}
                       </td>
                     );
                   })}

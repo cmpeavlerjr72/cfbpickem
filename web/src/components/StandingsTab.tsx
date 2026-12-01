@@ -3,10 +3,10 @@
 
 import { useEffect, useState } from 'react';
 import type { SeasonData } from '../types';
-import type { PoolSettings } from '../pool/types';
+import type { PoolSettings, StandingsPhase } from '../pool/types';
 import type { PoolStore } from '../pool/store';
 import type { EntryScore, ScoredWeek, SeasonRow } from '../pool/scoring';
-import { countsTowardSeason, seasonStandings } from '../pool/scoring';
+import { countsTowardSeason, seasonStandings, standingsPhase } from '../pool/scoring';
 import { loadScoredWeeks } from '../pool/scoredWeeks';
 import { DEGENERATE_NATION_POOL_ID } from '../pool/degenerate';
 
@@ -55,6 +55,9 @@ export function StandingsTab({
 }: StandingsTabProps) {
   const [view, setView] = useState<'week' | 'season'>('week');
   const [weeks, setWeeks] = useState<ScoredWeek[] | null>(null);
+  // Regular season vs postseason table. null = not chosen yet, which means
+  // Postseason as soon as one exists (that's the live race), else Regular.
+  const [phaseChoice, setPhaseChoice] = useState<StandingsPhase | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -73,7 +76,12 @@ export function StandingsTab({
     weeks.find(
       (w) => w.slate.seasonType === weekData.seasonType && w.slate.week === weekData.week,
     ) ?? null;
-  const seasonRows = seasonStandings(weeks);
+  // The phase toggle appears only once a postseason week has a published,
+  // played slate (loadScoredWeeks only returns those).
+  const hasPostseason = weeks.some((w) => standingsPhase(w) === 'postseason');
+  const phase: StandingsPhase = hasPostseason ? (phaseChoice ?? 'postseason') : 'regular';
+  const phaseWeeks = weeks.filter((w) => standingsPhase(w) === phase);
+  const seasonRows = seasonStandings(weeks, phase);
 
   return (
     <div className="standings">
@@ -94,10 +102,34 @@ export function StandingsTab({
         </button>
       </div>
 
+      {view === 'season' && hasPostseason && (
+        <div className="standings-toggle">
+          <button
+            type="button"
+            className={phase === 'regular' ? 'active' : ''}
+            onClick={() => setPhaseChoice('regular')}
+          >
+            Regular season
+          </button>
+          <button
+            type="button"
+            className={phase === 'postseason' ? 'active' : ''}
+            onClick={() => setPhaseChoice('postseason')}
+          >
+            Postseason
+          </button>
+        </div>
+      )}
+
       {view === 'week' ? (
         <WeekBoard week={thisWeek} currentPlayerId={currentPlayerId} poolId={store.poolId} />
       ) : (
-        <SeasonBoard rows={seasonRows} weeks={weeks} currentPlayerId={currentPlayerId} />
+        <SeasonBoard
+          rows={seasonRows}
+          weeks={phaseWeeks}
+          phase={phase}
+          currentPlayerId={currentPlayerId}
+        />
       )}
     </div>
   );
@@ -189,10 +221,13 @@ function WeekBoard({
 function SeasonBoard({
   rows,
   weeks,
+  phase,
   currentPlayerId,
 }: {
   rows: SeasonRow[];
+  /** This phase's weeks only. */
   weeks: ScoredWeek[];
+  phase: StandingsPhase;
   currentPlayerId: string;
 }) {
   if (rows.length === 0) {
@@ -201,7 +236,9 @@ function SeasonBoard({
     const onlyWeekZero = weeks.length > 0 && !weeks.some(countsTowardSeason);
     return (
       <div className="results-empty">
-        <div className="results-empty-title">Season standings</div>
+        <div className="results-empty-title">
+          {phase === 'postseason' ? 'Postseason standings' : 'Season standings'}
+        </div>
         <p>
           {onlyWeekZero
             ? 'Week 0 was a warm-up — the season record starts with Week 1.'
@@ -217,8 +254,8 @@ function SeasonBoard({
   return (
     <div className="board">
       <div className="board-sub">
-        {played} {played === 1 ? 'week' : 'weeks'} played · total points decide the overall prize,
-        weekly wins break ties
+        {played} {played === 1 ? 'week' : 'weeks'} played · total points decide the{' '}
+        {phase === 'postseason' ? 'postseason' : 'overall'} prize, weekly wins break ties
         {hadWeekZero && ' · Week 0 was a warm-up — season record starts Week 1'}
       </div>
       <table className="board-table">

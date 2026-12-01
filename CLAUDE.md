@@ -98,6 +98,37 @@ tiebreaker fix / gamecast pick-type filter (a1a0c1d).
   selector on the Picks tab; the trigger bypasses locks only when a commissioner writes
   someone else's entry — their own sheet locks like everyone's. The commish also sees all
   picks pre-lock.
+- **Totals (over/under) picks (added 2026-12-01, migration
+  `20261202000000_totals_picks_postseason`):** the commissioner flags any slate game
+  `pickTotal` (SlateBuilder O/U checkbox, or one tap "Add O/U to Power 4 games" —
+  both teams in ACC/Big 12/Big Ten/SEC, `isPowerFourGame`). Works in ATS and SU pools.
+  **Storage: a totals pick lives INSIDE `entries.picks` under the key `"<gameId>:ou"`
+  (`"over"`/`"under"`)** so the per-key lock (`enforce_pick_locks`) and per-key reveal
+  (`week_entries`), both matching games on `split_part(key, ':', 1)`, cover it with
+  the same instant as the side pick. `store.ts` (`splitStoredPicks`/`mergeStoredPicks`)
+  is the only place that knows the encoding — above the store, `PoolEntry.picks` is
+  side picks only and `PoolEntry.totals` holds O/U. **Line life cycle = the spread's:**
+  ESPN's `odds.overUnder` floats (clients overlay it, pre-kickoff games only) until
+  the Monday lock, then freezes into `SlateGame.total` — stamped by lock-spreads (in
+  tree; fill-only), the commissioner-browser ATS lock path, a slate saved after the
+  deadline (SlateBuilder `buildSlate`), and an **idempotent commissioner-browser
+  backfill** in `App.tsx` (fills only null totals of unkicked games, past lock time;
+  the only path for SU slates and for an older deployed lock-spreads). **No total by
+  kickoff → that O/U pick is void** (0 pts, not graded, "no line"). Grading: over iff
+  home+away > total, push on equal; each O/U pick is worth exactly a side pick (1 pt,
+  push = `pushPoints`) and adds into the same weekly score/record/winner
+  (`gradeTotal`, `EntryScore.totalGrades`). Pick-count progress counts O/U picks.
+- **Standings phase (added 2026-12-01):** `slates.standings` (`'regular'` |
+  `'postseason'`, default `'regular'`) is stamped on the slate at save like
+  `pick_type`, so nothing historical is rewritten. SlateBuilder's "Counts toward"
+  defaults a never-saved slate to postseason when its week's first kickoff is in
+  Dec/Jan ET or seasonType 3 (`defaultStandingsPhase`); a published slate's stamp
+  can still be changed (it touches no picks). `seasonStandings(weeks, phase)`:
+  regular = regular weeks ≥ 1 (unchanged), postseason = postseason weeks only;
+  Week 0 counts toward neither. Tiebreak level 5's "season record so far" still
+  accumulates over every non-Week-0 week in order. StandingsTab shows a
+  Regular season | Postseason toggle once a postseason week exists (defaults to
+  Postseason).
 - **Multi-league accounts (added 2026-08-15):** one account can belong to any number
   of pools. After sign-in, `AuthGate` resolves the account + ALL memberships; the
   league **Dashboard** (`Dashboard.tsx` on both platforms) lists leagues (tap to

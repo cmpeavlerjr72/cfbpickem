@@ -4,9 +4,9 @@
 
 import type { Game, Team } from '../types';
 import type { GameResult } from '../results';
-import type { CoverOdds, PickSide, PickType, SlateGame } from '../pool/types';
-import { formatSpread } from '../pool/types';
-import { coverMargin, gradeAts } from '../pool/scoring';
+import type { CoverOdds, PickSide, PickType, SlateGame, TotalSide } from '../pool/types';
+import { formatSpread, formatTotal } from '../pool/types';
+import { coverMargin, gradeAts, gradeTotal, totalMargin } from '../pool/scoring';
 
 export type { CoverOdds };
 
@@ -165,8 +165,87 @@ interface AtsGameCardProps {
    * where `locked` only drives the "Locked" badge, not interactivity. */
   readOnly?: boolean;
   pickedSide: PickSide | null;
+  /** Over/under pick, on games the commissioner flagged (`slateGame.pickTotal`). */
+  pickedTotal?: TotalSide | null;
   coverOdds?: CoverOdds | null;
   onPick?: (gameId: string, side: PickSide) => void;
+  onTotal?: (gameId: string, side: TotalSide) => void;
+}
+
+interface OverUnderRowProps {
+  gameId: string;
+  slateGame: SlateGame;
+  result?: GameResult | null;
+  picked: TotalSide | null;
+  locked: boolean;
+  onTotal?: (gameId: string, side: TotalSide) => void;
+}
+
+/**
+ * The O/U pick under the side pick: "O 51.5 / U 51.5". Locks with the game
+ * (same `locked` as the side rows). While the game runs it shows the combined
+ * score so far and which way it is trending; once final, the graded result.
+ * No line (none stamped, none live) = no buttons; at kickoff that pick is void.
+ */
+function OverUnderRow({ gameId, slateGame, result, picked, locked, onTotal }: OverUnderRowProps) {
+  const total = slateGame.total ?? null;
+  const started = !!result && result.state !== 'pre';
+  const final = !!result?.completed;
+  const margin = result ? totalMargin(total, result) : null;
+  const grade = picked ? gradeTotal(picked, slateGame, result) : null;
+  const points =
+    started && result?.homeScore != null && result?.awayScore != null
+      ? result.homeScore + result.awayScore
+      : null;
+  if (total == null) {
+    return (
+      <div className="ou-row">
+        <span className="ou-label">O/U</span>
+        <span className="ou-noline">
+          {started ? 'no line · void' : 'no line yet'}
+          {picked && !started ? ` · ${picked === 'over' ? 'Over' : 'Under'} picked` : ''}
+        </span>
+      </div>
+    );
+  }
+  const btn = (side: TotalSide) => {
+    const on = picked === side;
+    const tone = on
+      ? grade === 'loss'
+        ? ' loss'
+        : grade === 'push'
+          ? ' push'
+          : ' on'
+      : '';
+    // Live, unpicked side too: tint the side currently winning, like "covering".
+    const trending =
+      !on && started && !final && margin != null && margin !== 0 && (side === 'over') === margin > 0;
+    const glyph = on && final ? (grade === 'loss' ? ' ✗' : grade === 'push' ? ' =' : grade === 'win' ? ' ✓' : '') : '';
+    return (
+      <button
+        type="button"
+        className={`ou-btn${tone}${trending ? ' trending' : ''}`}
+        disabled={locked}
+        aria-pressed={on}
+        onClick={() => onTotal?.(gameId, side)}
+      >
+        {side === 'over' ? 'O' : 'U'} {formatTotal(total)}
+        {glyph}
+      </button>
+    );
+  };
+  return (
+    <div className="ou-row">
+      <span className="ou-label">O/U</span>
+      {btn('over')}
+      {btn('under')}
+      {points != null && (
+        <span className="ou-points" title="Combined points">
+          {points} pts
+        </span>
+      )}
+    </div>
+  );
 }
 
 export function AtsGameCard({
@@ -177,8 +256,10 @@ export function AtsGameCard({
   locked,
   readOnly = false,
   pickedSide,
+  pickedTotal = null,
   coverOdds,
   onPick,
+  onTotal,
 }: AtsGameCardProps) {
   const { home, away } = game;
   if (!home || !away) return null;
@@ -248,6 +329,16 @@ export function AtsGameCard({
         odds={coverOdds?.home ?? null}
         onSelect={() => onPick?.(game.id, 'home')}
       />
+      {slateGame.pickTotal && (
+        <OverUnderRow
+          gameId={game.id}
+          slateGame={slateGame}
+          result={result}
+          picked={pickedTotal}
+          locked={interactionLocked}
+          onTotal={onTotal}
+        />
+      )}
       {venue && <div className="game-venue">{venue}</div>}
     </div>
   );

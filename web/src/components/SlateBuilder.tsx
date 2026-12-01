@@ -8,10 +8,11 @@ import type { CSSProperties } from 'react';
 import type { Game, Team, WeekData } from '../types';
 import type { WeekResults } from '../results';
 import { fetchWeekScoreboard } from '../results';
-import type { PoolSettings, SlateGame, WeekSlate } from '../pool/types';
-import { formatSpread } from '../pool/types';
+import type { PoolSettings, SlateGame, StandingsPhase, WeekSlate } from '../pool/types';
+import { formatSpread, formatTotal } from '../pool/types';
 import { spreadLockTime } from '../pool/spreads';
-import { TOP25_KEY, buildGameSections } from '../pool/conferences';
+import { defaultStandingsPhase } from '../pool/scoring';
+import { TOP25_KEY, buildGameSections, isPowerFourGame } from '../pool/conferences';
 
 /** "#7 ORE" — rank prefix only when the team is ranked. */
 function teamLabel(team: Team | null | undefined): string {
@@ -98,6 +99,10 @@ interface SlateBuilderProps {
 interface DraftGame {
   storedSpread: number | null; // last saved home-POV line
   isTiebreaker: boolean;
+  /** Over/under pick on this game too. */
+  pickTotal: boolean;
+  /** Last saved (locked) O/U line; null until stamped. */
+  storedTotal: number | null;
 }
 
 export function SlateBuilder({
@@ -138,7 +143,12 @@ export function SlateBuilder({
   useEffect(() => {
     const next = new Map<string, DraftGame>();
     for (const g of slate?.games ?? []) {
-      next.set(g.gameId, { storedSpread: g.homeSpread, isTiebreaker: g.isTiebreaker });
+      next.set(g.gameId, {
+        storedSpread: g.homeSpread,
+        isTiebreaker: g.isTiebreaker,
+        pickTotal: !!g.pickTotal,
+        storedTotal: g.total ?? null,
+      });
     }
     setDraft(next);
     setError(null);
@@ -161,6 +171,30 @@ export function SlateBuilder({
   const lockLabel = lockAt
     ? lockAt.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
     : '';
+
+  // Which standings this week feeds. A saved slate keeps its own stamp; a
+  // never-saved one defaults to postseason from December / ESPN postseason on.
+  const [standings, setStandings] = useState<StandingsPhase>('regular');
+  useEffect(() => {
+    setStandings(slate?.standings ?? defaultStandingsPhase(week.seasonType, firstKick));
+  }, [slate, week, firstKick]);
+  const changeStandings = (phase: StandingsPhase) => {
+    setStandings(phase);
+    // A published slate can't be re-saved from the draft, but this stamp only
+    // routes the week to a standings table — it never touches picks or lines —
+    // so save it straight away.
+    if (slate?.published && slate.standings !== phase) {
+      onSave({ ...slate, standings: phase, updatedAt: new Date().toISOString() });
+    }
+  };
+
+  /** A live ESPN O/U number, only while that game hasn't kicked. */
+  const liveTotal = (gameId: string): number | null =>
+    espn[gameId]?.state === 'pre' ? (espn[gameId]?.odds?.overUnder ?? null) : null;
+
+  /** Best-known O/U line: the stamped number, else live ESPN. */
+  const totalFor = (gameId: string): number | null =>
+    draft.get(gameId)?.storedTotal ?? liveTotal(gameId);
 
   /** Best-known line for a game: locked slate value, else live ESPN. */
   const lineFor = (gameId: string): number | null => {
@@ -212,6 +246,8 @@ export function SlateBuilder({
         next.set(gameId, {
           storedSpread: espn[gameId]?.odds?.spread ?? null,
           isTiebreaker: false,
+          pickTotal: false,
+          storedTotal: null,
         });
       }
       return next;
@@ -228,6 +264,8 @@ export function SlateBuilder({
             next.set(g.id, {
               storedSpread: espn[g.id]?.odds?.spread ?? null,
               isTiebreaker: false,
+              pickTotal: false,
+              storedTotal: null,
             });
           }
         } else {
@@ -255,6 +293,31 @@ export function SlateBuilder({
     });
   };
 
+  const togglePickTotal = (gameId: string) => {
+    setDraft((prev) => {
+      const next = new Map(prev);
+      const d = next.get(gameId);
+      if (d) next.set(gameId, { ...d, pickTotal: !d.pickTotal });
+      return next;
+    });
+  };
+
+  /** One tap: O/U on every selected game where both teams are Power 4. */
+  const powerFourSelected = [...draft.keys()].filter((id) => {
+    const g = gamesById.get(id);
+    return !!g && isPowerFourGame(g);
+  });
+  const addPowerFourTotals = () => {
+    setDraft((prev) => {
+      const next = new Map(prev);
+      for (const id of powerFourSelected) {
+        const d = next.get(id);
+        if (d) next.set(id, { ...d, pickTotal: true });
+      }
+      return next;
+    });
+  };
+
   const buildSlate = (publish: boolean): WeekSlate | null => {
     const games: SlateGame[] = [];
     for (const [gameId, d] of draft) {
@@ -264,7 +327,17 @@ export function SlateBuilder({
       const homeSpread = ats
         ? (linesLocked ? (d.storedSpread ?? live ?? 0) : (live ?? d.storedSpread ?? 0))
         : 0;
-      games.push({ gameId, homeSpread, isTiebreaker: d.isTiebreaker });
+      const sg: SlateGame = { gameId, homeSpread, isTiebreaker: d.isTiebreaker };
+      if (d.pickTotal) {
+        // O/U lines float until the same Monday lock, so pre-lock the slate
+        // stores no number (clients overlay live ESPN). Saved after the lock
+        // — e.g. a slate first built after the deadline — the line is stamped
+        // now (fill only; a game that has kicked gets none = void), and the
+        // commissioner-browser backfill in App.tsx catches any still missing.
+        sg.pickTotal = true;
+        sg.total = linesLocked ? (d.storedTotal ?? liveTotal(gameId)) : null;
+      }
+      games.push(sg);
     }
     if (publish) {
       if (games.length === 0) {
@@ -283,6 +356,7 @@ export function SlateBuilder({
       week: week.week,
       games,
       pickType: settings.pickType,
+      standings,
       published: publish,
       spreadsLockedAt: slate?.spreadsLockedAt ?? null,
       updatedAt: new Date().toISOString(),
@@ -393,6 +467,39 @@ export function SlateBuilder({
             <>Straight-up pool — players just pick winners, no spreads.</>
           )}
         </p>
+        <div className="pool-settings-row">
+          <span className="slate-tb">Counts toward:</span>
+          <label className="slate-tb">
+            <input
+              type="radio"
+              name="standings-phase"
+              checked={standings === 'regular'}
+              onChange={() => changeStandings('regular')}
+            />
+            Regular season
+          </label>
+          <label className="slate-tb">
+            <input
+              type="radio"
+              name="standings-phase"
+              checked={standings === 'postseason'}
+              onChange={() => changeStandings('postseason')}
+            />
+            Postseason
+          </label>
+        </div>
+        {!published && powerFourSelected.length > 0 && (
+          <div className="slate-actions">
+            <button
+              type="button"
+              className="ghost-btn"
+              onClick={addPowerFourTotals}
+              disabled={powerFourSelected.every((id) => draft.get(id)?.pickTotal)}
+            >
+              Add O/U to Power 4 games ({powerFourSelected.length})
+            </button>
+          </div>
+        )}
         {error && <p className="slate-error">{error}</p>}
         <div className="slate-actions">
           {!published && (
@@ -442,6 +549,28 @@ export function SlateBuilder({
                         )}
                       </span>
                     )}
+                    <label className={`slate-tb${d.pickTotal ? ' on' : ''}`}>
+                      <input
+                        type="checkbox"
+                        checked={d.pickTotal}
+                        disabled={published}
+                        onChange={() => togglePickTotal(game.id)}
+                      />
+                      O/U
+                      {d.pickTotal &&
+                        (() => {
+                          const t = totalFor(game.id);
+                          return t != null ? (
+                            <>
+                              {' '}
+                              <strong>{formatTotal(t)}</strong>
+                              <em>{d.storedTotal != null ? ' · locked' : ' · live'}</em>
+                            </>
+                          ) : (
+                            <em> · no line yet</em>
+                          );
+                        })()}
+                    </label>
                     <label className={`slate-tb${d.isTiebreaker ? ' on' : ''}`}>
                       <input
                         type="radio"

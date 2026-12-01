@@ -2681,3 +2681,118 @@ section:first-child .day-header {
     animation: none;
   }
 }
+
+/* ---------- Over/under (totals) picks ---------- */
+
+.ou-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ou-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-dim);
+  min-width: 28px;
+}
+
+.ou-btn {
+  flex: 1;
+  padding: 6px 8px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ou-btn:hover:not(:disabled) {
+  border-color: #94a3b8;
+}
+
+.ou-btn.on {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.ou-btn.loss {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+
+.ou-btn.push {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+}
+
+.ou-btn.trending {
+  border-style: dashed;
+  border-color: var(--green);
+}
+
+.ou-btn:disabled {
+  cursor: default;
+}
+
+.ou-btn:disabled:not(.on):not(.loss):not(.push) {
+  opacity: 0.6;
+}
+
+.ou-noline,
+.ou-points {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.ou-points {
+  font-weight: 700;
+}
+
+.pg-col-ou {
+  display: block;
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* O/U pick: a corner tag on the side-pick cell, graded on its own. */
+.pg-ou {
+  position: absolute;
+  bottom: 1px;
+  right: 2px;
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-dim);
+}
+
+.pg-ou.win,
+.pg-ou.ahead {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.pg-ou.loss,
+.pg-ou.behind {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.pg-ou.push {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+.pg-ou.void {
+  text-decoration: line-through;
+}
