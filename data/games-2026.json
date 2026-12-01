@@ -1,7 +1,7 @@
 {
   "sport": "college-football",
   "season": 2026,
-  "fetchedAt": "2026-11-23T13:28:35.797Z",
+  "fetchedAt": "2026-12-01T09:27:52.005Z",
   "source": "ESPN site API (site.api.espn.com)",
   "totalGames": 950,
   "weeks": [
@@ -36287,7 +36287,7 @@
             "state": "MI"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2199",
             "school": "Eastern Michigan",
@@ -36331,7 +36331,7 @@
             "state": "MI"
           },
           "broadcast": "ESPN2",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2711",
             "school": "Western Michigan",
@@ -36375,7 +36375,7 @@
             "state": "TX"
           },
           "broadcast": "ESPN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2641",
             "school": "Texas Tech",
@@ -36386,7 +36386,7 @@
             "color": "#da291c",
             "altColor": "#000000",
             "conferenceId": "4",
-            "rank": 12,
+            "rank": 11,
             "homeAway": "home"
           },
           "away": {
@@ -36404,8 +36404,96 @@
           }
         },
         {
+          "id": "401856880",
+          "date": "2026-11-28T02:00Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "West Virginia Mountaineers at Utah Utes",
+          "shortName": "WVU @ UTAH",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Rice-Eccles Stadium",
+            "city": "Salt Lake City",
+            "state": "UT"
+          },
+          "broadcast": "Fox",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "254",
+            "school": "Utah",
+            "mascot": "Utes",
+            "abbrev": "UTAH",
+            "displayName": "Utah Utes",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
+            "color": "#be0000",
+            "altColor": "#ffffff",
+            "conferenceId": "4",
+            "rank": 2,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "277",
+            "school": "West Virginia",
+            "mascot": "Mountaineers",
+            "abbrev": "WVU",
+            "displayName": "West Virginia Mountaineers",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/277.png",
+            "color": "#eaaa00",
+            "altColor": "#002855",
+            "conferenceId": "4",
+            "rank": null,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401856756",
+          "date": "2026-11-28T00:30Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Texas Longhorns at Texas A&M Aggies",
+          "shortName": "TEX @ TA&M",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Kyle Field",
+            "city": "College Station",
+            "state": "TX"
+          },
+          "broadcast": "ABC",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "245",
+            "school": "Texas A&M",
+            "mascot": "Aggies",
+            "abbrev": "TA&M",
+            "displayName": "Texas A&M Aggies",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/245.png",
+            "color": "#500000",
+            "altColor": "#ffffff",
+            "conferenceId": "8",
+            "rank": null,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "251",
+            "school": "Texas",
+            "mascot": "Longhorns",
+            "abbrev": "TEX",
+            "displayName": "Texas Longhorns",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
+            "color": "#af5c37",
+            "altColor": "#ffffff",
+            "conferenceId": "8",
+            "rank": 3,
+            "homeAway": "away"
+          }
+        },
+        {
           "id": "401858536",
-          "date": "2026-11-27T17:00Z",
+          "date": "2026-11-27T17:08Z",
           "timeTbd": false,
           "week": 13,
           "seasonType": 2,
@@ -36419,7 +36507,7 @@
             "state": "IA"
           },
           "broadcast": "CBS",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2294",
             "school": "Iowa",
@@ -36430,7 +36518,7 @@
             "color": "#231f20",
             "altColor": "#fcd116",
             "conferenceId": "5",
-            "rank": 15,
+            "rank": 13,
             "homeAway": "home"
           },
           "away": {
@@ -36443,7 +36531,51 @@
             "color": "#e31937",
             "altColor": "#ffffff",
             "conferenceId": "5",
+            "rank": 25,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401856759",
+          "date": "2026-11-27T20:30Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Florida Gators at Florida State Seminoles",
+          "shortName": "FLA @ FSU",
+          "neutralSite": false,
+          "conferenceGame": false,
+          "venue": {
+            "name": "Doak Campbell Stadium",
+            "city": "Tallahassee",
+            "state": "FL"
+          },
+          "broadcast": "ABC",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "52",
+            "school": "Florida State",
+            "mascot": "Seminoles",
+            "abbrev": "FSU",
+            "displayName": "Florida State Seminoles",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
+            "color": "#782f40",
+            "altColor": "#ceb888",
+            "conferenceId": "1",
             "rank": null,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "57",
+            "school": "Florida",
+            "mascot": "Gators",
+            "abbrev": "FLA",
+            "displayName": "Florida Gators",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
+            "color": "#0021a5",
+            "altColor": "#fa4616",
+            "conferenceId": "8",
+            "rank": 20,
             "homeAway": "away"
           }
         },
@@ -36463,7 +36595,7 @@
             "state": "MS"
           },
           "broadcast": "ABC",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "145",
             "school": "Ole Miss",
@@ -36474,7 +36606,7 @@
             "color": "#13294b",
             "altColor": "#cf142b",
             "conferenceId": "8",
-            "rank": 25,
+            "rank": 22,
             "homeAway": "home"
           },
           "away": {
@@ -36507,7 +36639,7 @@
             "state": "TX"
           },
           "broadcast": "ESPN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2636",
             "school": "UTSA",
@@ -36551,7 +36683,7 @@
             "state": "OH"
           },
           "broadcast": "CBSSN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2006",
             "school": "Akron",
@@ -36595,7 +36727,7 @@
             "state": "OH"
           },
           "broadcast": "ESPNU",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "195",
             "school": "Ohio",
@@ -36639,7 +36771,7 @@
             "state": "AL"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "6",
             "school": "South Alabama",
@@ -36668,50 +36800,6 @@
           }
         },
         {
-          "id": "401856759",
-          "date": "2026-11-27T20:30Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Florida Gators at Florida State Seminoles",
-          "shortName": "FLA @ FSU",
-          "neutralSite": false,
-          "conferenceGame": false,
-          "venue": {
-            "name": "Doak Campbell Stadium",
-            "city": "Tallahassee",
-            "state": "FL"
-          },
-          "broadcast": "ABC",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "52",
-            "school": "Florida State",
-            "mascot": "Seminoles",
-            "abbrev": "FSU",
-            "displayName": "Florida State Seminoles",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
-            "color": "#782f40",
-            "altColor": "#ceb888",
-            "conferenceId": "1",
-            "rank": null,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "57",
-            "school": "Florida",
-            "mascot": "Gators",
-            "abbrev": "FLA",
-            "displayName": "Florida Gators",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
-            "color": "#0021a5",
-            "altColor": "#fa4616",
-            "conferenceId": "8",
-            "rank": 24,
-            "homeAway": "away"
-          }
-        },
-        {
           "id": "401862838",
           "date": "2026-11-27T20:30Z",
           "timeTbd": false,
@@ -36727,7 +36815,7 @@
             "state": "TN"
           },
           "broadcast": "ESPN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "235",
             "school": "Memphis",
@@ -36771,7 +36859,7 @@
             "state": "CA"
           },
           "broadcast": "CBSSN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "23",
             "school": "San José State",
@@ -36815,7 +36903,7 @@
             "state": "NM"
           },
           "broadcast": "CW",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "167",
             "school": "New Mexico",
@@ -36844,50 +36932,6 @@
           }
         },
         {
-          "id": "401856756",
-          "date": "2026-11-28T00:30Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Texas Longhorns at Texas A&M Aggies",
-          "shortName": "TEX @ TA&M",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "Kyle Field",
-            "city": "College Station",
-            "state": "TX"
-          },
-          "broadcast": "ABC",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "245",
-            "school": "Texas A&M",
-            "mascot": "Aggies",
-            "abbrev": "TA&M",
-            "displayName": "Texas A&M Aggies",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/245.png",
-            "color": "#500000",
-            "altColor": "#ffffff",
-            "conferenceId": "8",
-            "rank": null,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "251",
-            "school": "Texas",
-            "mascot": "Longhorns",
-            "abbrev": "TEX",
-            "displayName": "Texas Longhorns",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
-            "color": "#af5c37",
-            "altColor": "#ffffff",
-            "conferenceId": "8",
-            "rank": 5,
-            "homeAway": "away"
-          }
-        },
-        {
           "id": "401858544",
           "date": "2026-11-28T00:30Z",
           "timeTbd": false,
@@ -36903,7 +36947,7 @@
             "state": "WI"
           },
           "broadcast": "NBC",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "275",
             "school": "Wisconsin",
@@ -36932,45 +36976,45 @@
           }
         },
         {
-          "id": "401856880",
-          "date": "2026-11-28T02:00Z",
+          "id": "401856760",
+          "date": "2026-11-28T20:30Z",
           "timeTbd": false,
           "week": 13,
           "seasonType": 2,
-          "name": "West Virginia Mountaineers at Utah Utes",
-          "shortName": "WVU @ UTAH",
+          "name": "Georgia Tech Yellow Jackets at Georgia Bulldogs",
+          "shortName": "GT @ UGA",
           "neutralSite": false,
-          "conferenceGame": true,
+          "conferenceGame": false,
           "venue": {
-            "name": "Rice-Eccles Stadium",
-            "city": "Salt Lake City",
-            "state": "UT"
+            "name": "Sanford Stadium",
+            "city": "Athens",
+            "state": "GA"
           },
-          "broadcast": "Fox",
-          "status": "STATUS_SCHEDULED",
+          "broadcast": "ABC",
+          "status": "STATUS_FINAL",
           "home": {
-            "id": "254",
-            "school": "Utah",
-            "mascot": "Utes",
-            "abbrev": "UTAH",
-            "displayName": "Utah Utes",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
-            "color": "#be0000",
-            "altColor": "#ffffff",
-            "conferenceId": "4",
-            "rank": 2,
+            "id": "61",
+            "school": "Georgia",
+            "mascot": "Bulldogs",
+            "abbrev": "UGA",
+            "displayName": "Georgia Bulldogs",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
+            "color": "#ba0c2f",
+            "altColor": "#2c2a29",
+            "conferenceId": "8",
+            "rank": 1,
             "homeAway": "home"
           },
           "away": {
-            "id": "277",
-            "school": "West Virginia",
-            "mascot": "Mountaineers",
-            "abbrev": "WVU",
-            "displayName": "West Virginia Mountaineers",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/277.png",
-            "color": "#eaaa00",
-            "altColor": "#002855",
-            "conferenceId": "4",
+            "id": "59",
+            "school": "Georgia Tech",
+            "mascot": "Yellow Jackets",
+            "abbrev": "GT",
+            "displayName": "Georgia Tech Yellow Jackets",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/59.png",
+            "color": "#b3a369",
+            "altColor": "#ffffff",
+            "conferenceId": "1",
             "rank": null,
             "homeAway": "away"
           }
@@ -36991,7 +37035,7 @@
             "state": "NY"
           },
           "broadcast": "ABC",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "183",
             "school": "Syracuse",
@@ -37015,7 +37059,95 @@
             "color": "#062340",
             "altColor": "#c99700",
             "conferenceId": "18",
+            "rank": 4,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401856765",
+          "date": "2026-11-29T00:00Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Tennessee Volunteers at Vanderbilt Commodores",
+          "shortName": "TENN @ VAN",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "FirstBank Stadium",
+            "city": "Nashville",
+            "state": "TN"
+          },
+          "broadcast": "ESPN",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "238",
+            "school": "Vanderbilt",
+            "mascot": "Commodores",
+            "abbrev": "VAN",
+            "displayName": "Vanderbilt Commodores",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/238.png",
+            "color": "#000000",
+            "altColor": "#cfae70",
+            "conferenceId": "8",
+            "rank": null,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "2633",
+            "school": "Tennessee",
+            "mascot": "Volunteers",
+            "abbrev": "TENN",
+            "displayName": "Tennessee Volunteers",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
+            "color": "#ff8200",
+            "altColor": "#ffffff",
+            "conferenceId": "8",
+            "rank": 5,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401856757",
+          "date": "2026-11-29T00:30Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Auburn Tigers at Alabama Crimson Tide",
+          "shortName": "AUB @ ALA",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Bryant-Denny Stadium",
+            "city": "Tuscaloosa",
+            "state": "AL"
+          },
+          "broadcast": "ABC, Disney+",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "333",
+            "school": "Alabama",
+            "mascot": "Crimson Tide",
+            "abbrev": "ALA",
+            "displayName": "Alabama Crimson Tide",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
+            "color": "#9e1b32",
+            "altColor": "#ffffff",
+            "conferenceId": "8",
             "rank": 6,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "2",
+            "school": "Auburn",
+            "mascot": "Tigers",
+            "abbrev": "AUB",
+            "displayName": "Auburn Tigers",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png",
+            "color": "#002b5c",
+            "altColor": "#f26522",
+            "conferenceId": "8",
+            "rank": null,
             "homeAway": "away"
           }
         },
@@ -37035,7 +37167,7 @@
             "state": "FL"
           },
           "broadcast": "ESPN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2390",
             "school": "Miami",
@@ -37064,45 +37196,353 @@
           }
         },
         {
-          "id": "401858540",
-          "date": "2026-11-28T17:00Z",
+          "id": "401858312",
+          "date": "2026-11-28T20:30Z",
           "timeTbd": false,
           "week": 13,
           "seasonType": 2,
-          "name": "Michigan Wolverines at Ohio State Buckeyes",
-          "shortName": "MICH @ OSU",
+          "name": "Duke Blue Devils at Wake Forest Demon Deacons",
+          "shortName": "DUKE @ WAKE",
           "neutralSite": false,
           "conferenceGame": true,
           "venue": {
-            "name": "Ohio Stadium",
-            "city": "Columbus",
-            "state": "OH"
+            "name": "Allegacy Federal Credit Union Stadium",
+            "city": "Winston-Salem",
+            "state": "NC"
+          },
+          "broadcast": "ESPN, Disney+",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "154",
+            "school": "Wake Forest",
+            "mascot": "Demon Deacons",
+            "abbrev": "WAKE",
+            "displayName": "Wake Forest Demon Deacons",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
+            "color": "#ceb888",
+            "altColor": "#2c2a29",
+            "conferenceId": "1",
+            "rank": 8,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "150",
+            "school": "Duke",
+            "mascot": "Blue Devils",
+            "abbrev": "DUKE",
+            "displayName": "Duke Blue Devils",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
+            "color": "#00539b",
+            "altColor": "#ffffff",
+            "conferenceId": "1",
+            "rank": null,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401858543",
+          "date": "2026-11-28T20:30Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "USC Trojans at UCLA Bruins",
+          "shortName": "USC @ UCLA",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Rose Bowl",
+            "city": "Pasadena",
+            "state": "CA"
+          },
+          "broadcast": "CBS",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "26",
+            "school": "UCLA",
+            "mascot": "Bruins",
+            "abbrev": "UCLA",
+            "displayName": "UCLA Bruins",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
+            "color": "#2774ae",
+            "altColor": "#f2a900",
+            "conferenceId": "5",
+            "rank": 9,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "30",
+            "school": "USC",
+            "mascot": "Trojans",
+            "abbrev": "USC",
+            "displayName": "USC Trojans",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
+            "color": "#9d2235",
+            "altColor": "#ffc72c",
+            "conferenceId": "5",
+            "rank": 15,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401856876",
+          "date": "2026-11-28T20:30Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Cincinnati Bearcats at BYU Cougars",
+          "shortName": "CIN @ BYU",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "LaVell Edwards Stadium",
+            "city": "Provo",
+            "state": "UT"
           },
           "broadcast": "Fox",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
-            "id": "194",
-            "school": "Ohio State",
-            "mascot": "Buckeyes",
-            "abbrev": "OSU",
-            "displayName": "Ohio State Buckeyes",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
-            "color": "#ba0c2f",
-            "altColor": "#a8adb4",
+            "id": "252",
+            "school": "BYU",
+            "mascot": "Cougars",
+            "abbrev": "BYU",
+            "displayName": "BYU Cougars",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
+            "color": "#0047ba",
+            "altColor": "#002e5d",
+            "conferenceId": "4",
+            "rank": 10,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "2132",
+            "school": "Cincinnati",
+            "mascot": "Bearcats",
+            "abbrev": "CIN",
+            "displayName": "Cincinnati Bearcats",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png",
+            "color": "#000000",
+            "altColor": "#e00122",
+            "conferenceId": "4",
+            "rank": null,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401858541",
+          "date": "2026-11-29T00:30Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Washington Huskies at Oregon Ducks",
+          "shortName": "WASH @ ORE",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Autzen Stadium",
+            "city": "Eugene",
+            "state": "OR"
+          },
+          "broadcast": "NBC",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "2483",
+            "school": "Oregon",
+            "mascot": "Ducks",
+            "abbrev": "ORE",
+            "displayName": "Oregon Ducks",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+            "color": "#00934b",
+            "altColor": "#fff41b",
+            "conferenceId": "5",
+            "rank": 12,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "264",
+            "school": "Washington",
+            "mascot": "Huskies",
+            "abbrev": "WASH",
+            "displayName": "Washington Huskies",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+            "color": "#33006f",
+            "altColor": "#e8d3a2",
+            "conferenceId": "5",
+            "rank": 24,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401858538",
+          "date": "2026-11-29T00:00Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Purdue Boilermakers at Indiana Hoosiers",
+          "shortName": "PUR @ IU",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Memorial Stadium (Bloomington, IN)",
+            "city": "Bloomington",
+            "state": "IN"
+          },
+          "broadcast": "FS1",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "84",
+            "school": "Indiana",
+            "mascot": "Hoosiers",
+            "abbrev": "IU",
+            "displayName": "Indiana Hoosiers",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+            "color": "#970310",
+            "altColor": "#ffffff",
             "conferenceId": "5",
             "rank": 14,
             "homeAway": "home"
           },
           "away": {
-            "id": "130",
-            "school": "Michigan",
-            "mascot": "Wolverines",
-            "abbrev": "MICH",
-            "displayName": "Michigan Wolverines",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
-            "color": "#00274c",
-            "altColor": "#ffcb05",
+            "id": "2509",
+            "school": "Purdue",
+            "mascot": "Boilermakers",
+            "abbrev": "PUR",
+            "displayName": "Purdue Boilermakers",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
+            "color": "#ceb888",
+            "altColor": "#000000",
             "conferenceId": "5",
+            "rank": null,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401856873",
+          "date": "2026-11-29T02:00Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Arizona State Sun Devils at Arizona Wildcats",
+          "shortName": "ASU @ ARIZ",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Casino Del Sol Stadium",
+            "city": "Tucson",
+            "state": "AZ"
+          },
+          "broadcast": "Fox",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "12",
+            "school": "Arizona",
+            "mascot": "Wildcats",
+            "abbrev": "ARIZ",
+            "displayName": "Arizona Wildcats",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
+            "color": "#cc0033",
+            "altColor": "#003366",
+            "conferenceId": "4",
+            "rank": 16,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "9",
+            "school": "Arizona State",
+            "mascot": "Sun Devils",
+            "abbrev": "ASU",
+            "displayName": "Arizona State Sun Devils",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
+            "color": "#ffc627",
+            "altColor": "#8c1d40",
+            "conferenceId": "4",
+            "rank": null,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401856763",
+          "date": "2026-11-28T21:15Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Oklahoma Sooners at Missouri Tigers",
+          "shortName": "OU @ MIZ",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Memorial Stadium",
+            "city": "Columbia",
+            "state": "MO"
+          },
+          "broadcast": "SEC Network",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "142",
+            "school": "Missouri",
+            "mascot": "Tigers",
+            "abbrev": "MIZ",
+            "displayName": "Missouri Tigers",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+            "color": "#f1b82d",
+            "altColor": "#000000",
+            "conferenceId": "8",
+            "rank": 23,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "201",
+            "school": "Oklahoma",
+            "mascot": "Sooners",
+            "abbrev": "OU",
+            "displayName": "Oklahoma Sooners",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
+            "color": "#990000",
+            "altColor": "#ffffff",
+            "conferenceId": "8",
+            "rank": 17,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401856874",
+          "date": "2026-11-29T02:30Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Baylor Bears at Houston Cougars",
+          "shortName": "BAY @ HOU",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "TDECU Stadium",
+            "city": "Houston",
+            "state": "TX"
+          },
+          "broadcast": "ESPN2",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "248",
+            "school": "Houston",
+            "mascot": "Cougars",
+            "abbrev": "HOU",
+            "displayName": "Houston Cougars",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
+            "color": "#c8102e",
+            "altColor": "#ffffff",
+            "conferenceId": "4",
+            "rank": 18,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "239",
+            "school": "Baylor",
+            "mascot": "Bears",
+            "abbrev": "BAY",
+            "displayName": "Baylor Bears",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/239.png",
+            "color": "#154734",
+            "altColor": "#ffb81c",
+            "conferenceId": "4",
             "rank": null,
             "homeAway": "away"
           }
@@ -37123,7 +37563,7 @@
             "state": "KY"
           },
           "broadcast": "ESPN2",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "96",
             "school": "Kentucky",
@@ -37134,7 +37574,7 @@
             "color": "#0033a0",
             "altColor": "#ffffff",
             "conferenceId": "8",
-            "rank": 16,
+            "rank": null,
             "homeAway": "home"
           },
           "away": {
@@ -37147,7 +37587,51 @@
             "color": "#c9001f",
             "altColor": "#ffffff",
             "conferenceId": "1",
-            "rank": 23,
+            "rank": 19,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401858540",
+          "date": "2026-11-28T17:00Z",
+          "timeTbd": false,
+          "week": 13,
+          "seasonType": 2,
+          "name": "Michigan Wolverines at Ohio State Buckeyes",
+          "shortName": "MICH @ OSU",
+          "neutralSite": false,
+          "conferenceGame": true,
+          "venue": {
+            "name": "Ohio Stadium",
+            "city": "Columbus",
+            "state": "OH"
+          },
+          "broadcast": "Fox",
+          "status": "STATUS_FINAL",
+          "home": {
+            "id": "194",
+            "school": "Ohio State",
+            "mascot": "Buckeyes",
+            "abbrev": "OSU",
+            "displayName": "Ohio State Buckeyes",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+            "color": "#ba0c2f",
+            "altColor": "#a8adb4",
+            "conferenceId": "5",
+            "rank": 21,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "130",
+            "school": "Michigan",
+            "mascot": "Wolverines",
+            "abbrev": "MICH",
+            "displayName": "Michigan Wolverines",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
+            "color": "#00274c",
+            "altColor": "#ffcb05",
+            "conferenceId": "5",
+            "rank": null,
             "homeAway": "away"
           }
         },
@@ -37167,7 +37651,7 @@
             "state": "NC"
           },
           "broadcast": "ACC Network",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "153",
             "school": "North Carolina",
@@ -37211,7 +37695,7 @@
             "state": "WY"
           },
           "broadcast": "FS1",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2751",
             "school": "Wyoming",
@@ -37255,7 +37739,7 @@
             "state": "NC"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2429",
             "school": "Charlotte",
@@ -37299,7 +37783,7 @@
             "state": "IN"
           },
           "broadcast": "CBSSN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2050",
             "school": "Ball State",
@@ -37343,7 +37827,7 @@
             "state": "GA"
           },
           "broadcast": "ESPNU",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "290",
             "school": "Georgia Southern",
@@ -37387,7 +37871,7 @@
             "state": "IL"
           },
           "broadcast": "BTN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "77",
             "school": "Northwestern",
@@ -37431,7 +37915,7 @@
             "state": "AR"
           },
           "broadcast": "SEC Network",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "8",
             "school": "Arkansas",
@@ -37475,7 +37959,7 @@
             "state": "NC"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "151",
             "school": "East Carolina",
@@ -37519,7 +38003,7 @@
             "state": "KY"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "98",
             "school": "Western Kentucky",
@@ -37563,7 +38047,7 @@
             "state": "LA"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2433",
             "school": "UL Monroe",
@@ -37607,7 +38091,7 @@
             "state": "VA"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "295",
             "school": "Old Dominion",
@@ -37651,7 +38135,7 @@
             "state": "CO"
           },
           "broadcast": "TNT",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "38",
             "school": "Colorado",
@@ -37695,7 +38179,7 @@
             "state": "IA"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "66",
             "school": "Iowa State",
@@ -37739,7 +38223,7 @@
             "state": "TX"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "242",
             "school": "Rice",
@@ -37783,7 +38267,7 @@
             "state": "VA"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "256",
             "school": "James Madison",
@@ -37827,7 +38311,7 @@
             "state": "GA"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2247",
             "school": "Georgia State",
@@ -37871,7 +38355,7 @@
             "state": "MO"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2623",
             "school": "Missouri State",
@@ -37915,7 +38399,7 @@
             "state": "FL"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2229",
             "school": "Florida International",
@@ -37959,7 +38443,7 @@
             "state": "TN"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2393",
             "school": "Middle Tennessee",
@@ -37988,50 +38472,6 @@
           }
         },
         {
-          "id": "401856764",
-          "date": "2026-11-28T20:00Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "South Carolina Gamecocks at Clemson Tigers",
-          "shortName": "SC @ CLEM",
-          "neutralSite": false,
-          "conferenceGame": false,
-          "venue": {
-            "name": "Memorial Stadium (Clemson, SC)",
-            "city": "Clemson",
-            "state": "SC"
-          },
-          "broadcast": "ESPN2",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "228",
-            "school": "Clemson",
-            "mascot": "Tigers",
-            "abbrev": "CLEM",
-            "displayName": "Clemson Tigers",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
-            "color": "#f56600",
-            "altColor": "#ffffff",
-            "conferenceId": "1",
-            "rank": null,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "2579",
-            "school": "South Carolina",
-            "mascot": "Gamecocks",
-            "abbrev": "SC",
-            "displayName": "South Carolina Gamecocks",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
-            "color": "#73000a",
-            "altColor": "#000000",
-            "conferenceId": "8",
-            "rank": 21,
-            "homeAway": "away"
-          }
-        },
-        {
           "id": "401858317",
           "date": "2026-11-28T20:00Z",
           "timeTbd": false,
@@ -38047,7 +38487,7 @@
             "state": "VA"
           },
           "broadcast": "CW",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "259",
             "school": "Virginia Tech",
@@ -38091,7 +38531,7 @@
             "state": "AR"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2032",
             "school": "Arkansas State",
@@ -38120,177 +38560,45 @@
           }
         },
         {
-          "id": "401856760",
-          "date": "2026-11-28T20:30Z",
+          "id": "401856764",
+          "date": "2026-11-28T20:10Z",
           "timeTbd": false,
           "week": 13,
           "seasonType": 2,
-          "name": "Georgia Tech Yellow Jackets at Georgia Bulldogs",
-          "shortName": "GT @ UGA",
+          "name": "South Carolina Gamecocks at Clemson Tigers",
+          "shortName": "SC @ CLEM",
           "neutralSite": false,
           "conferenceGame": false,
           "venue": {
-            "name": "Sanford Stadium",
-            "city": "Athens",
-            "state": "GA"
+            "name": "Memorial Stadium (Clemson, SC)",
+            "city": "Clemson",
+            "state": "SC"
           },
-          "broadcast": "ABC",
-          "status": "STATUS_SCHEDULED",
+          "broadcast": "ESPN2",
+          "status": "STATUS_FINAL",
           "home": {
-            "id": "61",
-            "school": "Georgia",
-            "mascot": "Bulldogs",
-            "abbrev": "UGA",
-            "displayName": "Georgia Bulldogs",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
-            "color": "#ba0c2f",
-            "altColor": "#2c2a29",
+            "id": "228",
+            "school": "Clemson",
+            "mascot": "Tigers",
+            "abbrev": "CLEM",
+            "displayName": "Clemson Tigers",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
+            "color": "#f56600",
+            "altColor": "#ffffff",
+            "conferenceId": "1",
+            "rank": null,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "2579",
+            "school": "South Carolina",
+            "mascot": "Gamecocks",
+            "abbrev": "SC",
+            "displayName": "South Carolina Gamecocks",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
+            "color": "#73000a",
+            "altColor": "#000000",
             "conferenceId": "8",
-            "rank": 1,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "59",
-            "school": "Georgia Tech",
-            "mascot": "Yellow Jackets",
-            "abbrev": "GT",
-            "displayName": "Georgia Tech Yellow Jackets",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/59.png",
-            "color": "#b3a369",
-            "altColor": "#ffffff",
-            "conferenceId": "1",
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
-          "id": "401858543",
-          "date": "2026-11-28T20:30Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "USC Trojans at UCLA Bruins",
-          "shortName": "USC @ UCLA",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "Rose Bowl",
-            "city": "Pasadena",
-            "state": "CA"
-          },
-          "broadcast": "CBS",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "26",
-            "school": "UCLA",
-            "mascot": "Bruins",
-            "abbrev": "UCLA",
-            "displayName": "UCLA Bruins",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
-            "color": "#2774ae",
-            "altColor": "#f2a900",
-            "conferenceId": "5",
-            "rank": 4,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "30",
-            "school": "USC",
-            "mascot": "Trojans",
-            "abbrev": "USC",
-            "displayName": "USC Trojans",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
-            "color": "#9d2235",
-            "altColor": "#ffc72c",
-            "conferenceId": "5",
-            "rank": 18,
-            "homeAway": "away"
-          }
-        },
-        {
-          "id": "401856876",
-          "date": "2026-11-28T20:30Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Cincinnati Bearcats at BYU Cougars",
-          "shortName": "CIN @ BYU",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "LaVell Edwards Stadium",
-            "city": "Provo",
-            "state": "UT"
-          },
-          "broadcast": "Fox",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "252",
-            "school": "BYU",
-            "mascot": "Cougars",
-            "abbrev": "BYU",
-            "displayName": "BYU Cougars",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
-            "color": "#0047ba",
-            "altColor": "#002e5d",
-            "conferenceId": "4",
-            "rank": 10,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "2132",
-            "school": "Cincinnati",
-            "mascot": "Bearcats",
-            "abbrev": "CIN",
-            "displayName": "Cincinnati Bearcats",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png",
-            "color": "#000000",
-            "altColor": "#e00122",
-            "conferenceId": "4",
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
-          "id": "401858312",
-          "date": "2026-11-28T20:30Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Duke Blue Devils at Wake Forest Demon Deacons",
-          "shortName": "DUKE @ WAKE",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "Allegacy Federal Credit Union Stadium",
-            "city": "Winston-Salem",
-            "state": "NC"
-          },
-          "broadcast": "ESPN",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "154",
-            "school": "Wake Forest",
-            "mascot": "Demon Deacons",
-            "abbrev": "WAKE",
-            "displayName": "Wake Forest Demon Deacons",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
-            "color": "#ceb888",
-            "altColor": "#2c2a29",
-            "conferenceId": "1",
-            "rank": 11,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "150",
-            "school": "Duke",
-            "mascot": "Blue Devils",
-            "abbrev": "DUKE",
-            "displayName": "Duke Blue Devils",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
-            "color": "#00539b",
-            "altColor": "#ffffff",
-            "conferenceId": "1",
             "rank": null,
             "homeAway": "away"
           }
@@ -38311,7 +38619,7 @@
             "state": "CA"
           },
           "broadcast": "ACC Network",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "24",
             "school": "Stanford",
@@ -38355,7 +38663,7 @@
             "state": "MD"
           },
           "broadcast": "FS1",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "120",
             "school": "Maryland",
@@ -38399,7 +38707,7 @@
             "state": "FL"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "58",
             "school": "South Florida",
@@ -38443,7 +38751,7 @@
             "state": "IL"
           },
           "broadcast": "MW+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2459",
             "school": "Northern Illinois",
@@ -38487,7 +38795,7 @@
             "state": "OH"
           },
           "broadcast": "ESPN+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "189",
             "school": "Bowling Green",
@@ -38531,7 +38839,7 @@
             "state": "DE"
           },
           "broadcast": "CBSSN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "48",
             "school": "Delaware",
@@ -38575,7 +38883,7 @@
             "state": "TX"
           },
           "broadcast": "ESPNU",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "249",
             "school": "North Texas",
@@ -38604,50 +38912,6 @@
           }
         },
         {
-          "id": "401856763",
-          "date": "2026-11-28T21:15Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Oklahoma Sooners at Missouri Tigers",
-          "shortName": "OU @ MIZ",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "Memorial Stadium",
-            "city": "Columbia",
-            "state": "MO"
-          },
-          "broadcast": "SEC Network",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "142",
-            "school": "Missouri",
-            "mascot": "Tigers",
-            "abbrev": "MIZ",
-            "displayName": "Missouri Tigers",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
-            "color": "#f1b82d",
-            "altColor": "#000000",
-            "conferenceId": "8",
-            "rank": null,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "201",
-            "school": "Oklahoma",
-            "mascot": "Sooners",
-            "abbrev": "OU",
-            "displayName": "Oklahoma Sooners",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
-            "color": "#990000",
-            "altColor": "#ffffff",
-            "conferenceId": "8",
-            "rank": 22,
-            "homeAway": "away"
-          }
-        },
-        {
           "id": "401858542",
           "date": "2026-11-28T21:15Z",
           "timeTbd": false,
@@ -38663,7 +38927,7 @@
             "state": "NJ"
           },
           "broadcast": "BTN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "164",
             "school": "Rutgers",
@@ -38707,7 +38971,7 @@
             "state": "CO"
           },
           "broadcast": "USA Net",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "36",
             "school": "Colorado State",
@@ -38731,7 +38995,7 @@
             "color": "#0033a0",
             "altColor": "#d64309",
             "conferenceId": "9",
-            "rank": 17,
+            "rank": null,
             "homeAway": "away"
           }
         },
@@ -38751,7 +39015,7 @@
             "state": "OK"
           },
           "broadcast": "ESPN2",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "197",
             "school": "Oklahoma State",
@@ -38795,7 +39059,7 @@
             "state": "WA"
           },
           "broadcast": "CW",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "265",
             "school": "Washington State",
@@ -38824,182 +39088,6 @@
           }
         },
         {
-          "id": "401858538",
-          "date": "2026-11-29T00:00Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Purdue Boilermakers at Indiana Hoosiers",
-          "shortName": "PUR @ IU",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "Memorial Stadium (Bloomington, IN)",
-            "city": "Bloomington",
-            "state": "IN"
-          },
-          "broadcast": "FS1",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "84",
-            "school": "Indiana",
-            "mascot": "Hoosiers",
-            "abbrev": "IU",
-            "displayName": "Indiana Hoosiers",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
-            "color": "#970310",
-            "altColor": "#ffffff",
-            "conferenceId": "5",
-            "rank": 8,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "2509",
-            "school": "Purdue",
-            "mascot": "Boilermakers",
-            "abbrev": "PUR",
-            "displayName": "Purdue Boilermakers",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
-            "color": "#ceb888",
-            "altColor": "#000000",
-            "conferenceId": "5",
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
-          "id": "401856765",
-          "date": "2026-11-29T00:00Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Tennessee Volunteers at Vanderbilt Commodores",
-          "shortName": "TENN @ VAN",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "FirstBank Stadium",
-            "city": "Nashville",
-            "state": "TN"
-          },
-          "broadcast": "ESPN",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "238",
-            "school": "Vanderbilt",
-            "mascot": "Commodores",
-            "abbrev": "VAN",
-            "displayName": "Vanderbilt Commodores",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/238.png",
-            "color": "#000000",
-            "altColor": "#cfae70",
-            "conferenceId": "8",
-            "rank": null,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "2633",
-            "school": "Tennessee",
-            "mascot": "Volunteers",
-            "abbrev": "TENN",
-            "displayName": "Tennessee Volunteers",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
-            "color": "#ff8200",
-            "altColor": "#ffffff",
-            "conferenceId": "8",
-            "rank": 9,
-            "homeAway": "away"
-          }
-        },
-        {
-          "id": "401856757",
-          "date": "2026-11-29T00:30Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Auburn Tigers at Alabama Crimson Tide",
-          "shortName": "AUB @ ALA",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "Bryant-Denny Stadium",
-            "city": "Tuscaloosa",
-            "state": "AL"
-          },
-          "broadcast": "ABC",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "333",
-            "school": "Alabama",
-            "mascot": "Crimson Tide",
-            "abbrev": "ALA",
-            "displayName": "Alabama Crimson Tide",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
-            "color": "#9e1b32",
-            "altColor": "#ffffff",
-            "conferenceId": "8",
-            "rank": 3,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "2",
-            "school": "Auburn",
-            "mascot": "Tigers",
-            "abbrev": "AUB",
-            "displayName": "Auburn Tigers",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png",
-            "color": "#002b5c",
-            "altColor": "#f26522",
-            "conferenceId": "8",
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
-          "id": "401858541",
-          "date": "2026-11-29T00:30Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Washington Huskies at Oregon Ducks",
-          "shortName": "WASH @ ORE",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "Autzen Stadium",
-            "city": "Eugene",
-            "state": "OR"
-          },
-          "broadcast": "NBC",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "2483",
-            "school": "Oregon",
-            "mascot": "Ducks",
-            "abbrev": "ORE",
-            "displayName": "Oregon Ducks",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
-            "color": "#00934b",
-            "altColor": "#fff41b",
-            "conferenceId": "5",
-            "rank": 13,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "264",
-            "school": "Washington",
-            "mascot": "Huskies",
-            "abbrev": "WASH",
-            "displayName": "Washington Huskies",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
-            "color": "#33006f",
-            "altColor": "#e8d3a2",
-            "conferenceId": "5",
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
           "id": "401858315",
           "date": "2026-11-29T00:30Z",
           "timeTbd": false,
@@ -39015,7 +39103,7 @@
             "state": "CA"
           },
           "broadcast": "ACC Network",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "25",
             "school": "California",
@@ -39044,50 +39132,6 @@
           }
         },
         {
-          "id": "401856873",
-          "date": "2026-11-29T02:00Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Arizona State Sun Devils at Arizona Wildcats",
-          "shortName": "ASU @ ARIZ",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "Casino Del Sol Stadium",
-            "city": "Tucson",
-            "state": "AZ"
-          },
-          "broadcast": "Fox",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "12",
-            "school": "Arizona",
-            "mascot": "Wildcats",
-            "abbrev": "ARIZ",
-            "displayName": "Arizona Wildcats",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
-            "color": "#cc0033",
-            "altColor": "#003366",
-            "conferenceId": "4",
-            "rank": 19,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "9",
-            "school": "Arizona State",
-            "mascot": "Sun Devils",
-            "abbrev": "ASU",
-            "displayName": "Arizona State Sun Devils",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
-            "color": "#ffc627",
-            "altColor": "#8c1d40",
-            "conferenceId": "4",
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
           "id": "401864548",
           "date": "2026-11-29T02:00Z",
           "timeTbd": false,
@@ -39103,7 +39147,7 @@
             "state": "NV"
           },
           "broadcast": "CBSSN",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "2439",
             "school": "UNLV",
@@ -39132,50 +39176,6 @@
           }
         },
         {
-          "id": "401856874",
-          "date": "2026-11-29T02:30Z",
-          "timeTbd": false,
-          "week": 13,
-          "seasonType": 2,
-          "name": "Baylor Bears at Houston Cougars",
-          "shortName": "BAY @ HOU",
-          "neutralSite": false,
-          "conferenceGame": true,
-          "venue": {
-            "name": "TDECU Stadium",
-            "city": "Houston",
-            "state": "TX"
-          },
-          "broadcast": "ESPN2",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "248",
-            "school": "Houston",
-            "mascot": "Cougars",
-            "abbrev": "HOU",
-            "displayName": "Houston Cougars",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
-            "color": "#c8102e",
-            "altColor": "#ffffff",
-            "conferenceId": "4",
-            "rank": 20,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "239",
-            "school": "Baylor",
-            "mascot": "Bears",
-            "abbrev": "BAY",
-            "displayName": "Baylor Bears",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/239.png",
-            "color": "#154734",
-            "altColor": "#ffb81c",
-            "conferenceId": "4",
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
           "id": "401860928",
           "date": "2026-11-29T02:30Z",
           "timeTbd": false,
@@ -39191,7 +39191,7 @@
             "state": "UT"
           },
           "broadcast": "USA Net",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "328",
             "school": "Utah State",
@@ -39235,7 +39235,7 @@
             "state": "CA"
           },
           "broadcast": "CW",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "278",
             "school": "Fresno State",
@@ -39279,7 +39279,7 @@
             "state": "HI"
           },
           "broadcast": "MW+",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_FINAL",
           "home": {
             "id": "62",
             "school": "Hawai'i",
@@ -39316,7 +39316,7 @@
       "games": [
         {
           "id": "401869535",
-          "date": "2026-12-05T00:00Z",
+          "date": "2026-12-04T23:00Z",
           "timeTbd": false,
           "week": 14,
           "seasonType": 2,
@@ -39364,41 +39364,85 @@
           "timeTbd": false,
           "week": 14,
           "seasonType": 2,
-          "name": "Louisiana Tech at TBD",
-          "shortName": "TBD @ TBD",
+          "name": "Louisiana Tech Bulldogs at Georgia Southern Eagles",
+          "shortName": "LT @ GASO",
           "neutralSite": false,
           "conferenceGame": false,
           "venue": {
-            "name": null,
-            "city": null,
-            "state": null
+            "name": "Allen E. Paulson Stadium",
+            "city": "Statesboro",
+            "state": "GA"
           },
           "broadcast": "ESPN",
           "status": "STATUS_SCHEDULED",
           "home": {
-            "id": "-1",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
+            "id": "290",
+            "school": "Georgia Southern",
+            "mascot": "Eagles",
+            "abbrev": "GASO",
+            "displayName": "Georgia Southern Eagles",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
+            "color": "#041e42",
+            "altColor": "#a3aaae",
+            "conferenceId": "37",
             "rank": null,
             "homeAway": "home"
           },
           "away": {
-            "id": "-2",
-            "school": "TBD",
-            "mascot": "Louisiana Tech",
-            "abbrev": "Louisiana Tech",
-            "displayName": "Louisiana Tech",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
+            "id": "2348",
+            "school": "Louisiana Tech",
+            "mascot": "Bulldogs",
+            "abbrev": "LT",
+            "displayName": "Louisiana Tech Bulldogs",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+            "color": "#003087",
+            "altColor": "#cb333b",
+            "conferenceId": "37",
             "rank": null,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401869533",
+          "date": "2026-12-05T01:00Z",
+          "timeTbd": false,
+          "week": 14,
+          "seasonType": 2,
+          "name": "Texas Tech Red Raiders at Utah Utes",
+          "shortName": "TTU VS UTAH",
+          "neutralSite": true,
+          "conferenceGame": false,
+          "venue": {
+            "name": "AT&T Stadium",
+            "city": "Arlington",
+            "state": "TX"
+          },
+          "broadcast": "ABC",
+          "status": "STATUS_SCHEDULED",
+          "home": {
+            "id": "254",
+            "school": "Utah",
+            "mascot": "Utes",
+            "abbrev": "UTAH",
+            "displayName": "Utah Utes",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
+            "color": "#be0000",
+            "altColor": "#ffffff",
+            "conferenceId": "4",
+            "rank": 2,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "2641",
+            "school": "Texas Tech",
+            "mascot": "Red Raiders",
+            "abbrev": "TTU",
+            "displayName": "Texas Tech Red Raiders",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png",
+            "color": "#da291c",
+            "altColor": "#000000",
+            "conferenceId": "4",
+            "rank": 11,
             "homeAway": "away"
           }
         },
@@ -39429,7 +39473,7 @@
             "color": "#0033a0",
             "altColor": "#d64309",
             "conferenceId": "9",
-            "rank": 17,
+            "rank": null,
             "homeAway": "home"
           },
           "away": {
@@ -39447,89 +39491,45 @@
           }
         },
         {
-          "id": "401869533",
-          "date": "2026-12-05T01:00Z",
-          "timeTbd": false,
-          "week": 14,
-          "seasonType": 2,
-          "name": "TBD at Utah",
-          "shortName": "TBD VS TBD",
-          "neutralSite": true,
-          "conferenceGame": false,
-          "venue": {
-            "name": "AT&T Stadium",
-            "city": "Arlington",
-            "state": "TX"
-          },
-          "broadcast": "ABC",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "-1",
-            "school": "TBD",
-            "mascot": "Utah",
-            "abbrev": "Utah",
-            "displayName": "Utah",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
-            "rank": null,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "-2",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
           "id": "401874049",
           "date": "2026-12-05T02:00Z",
           "timeTbd": false,
           "week": 14,
           "seasonType": 2,
-          "name": "TBD at TBD",
-          "shortName": "TBD @ TBD",
+          "name": "North Dakota State Bison at New Mexico Lobos",
+          "shortName": "NDSU @ UNM",
           "neutralSite": false,
           "conferenceGame": false,
           "venue": {
-            "name": null,
-            "city": null,
-            "state": null
+            "name": "University Stadium (NM)",
+            "city": "Albuquerque",
+            "state": "NM"
           },
           "broadcast": "Fox",
           "status": "STATUS_SCHEDULED",
           "home": {
-            "id": "-1",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
+            "id": "167",
+            "school": "New Mexico",
+            "mascot": "Lobos",
+            "abbrev": "UNM",
+            "displayName": "New Mexico Lobos",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
+            "color": "#ba0c2f",
+            "altColor": "#a7a8aa",
+            "conferenceId": "17",
             "rank": null,
             "homeAway": "home"
           },
           "away": {
-            "id": "-2",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
+            "id": "2449",
+            "school": "North Dakota State",
+            "mascot": "Bison",
+            "abbrev": "NDSU",
+            "displayName": "North Dakota State Bison",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+            "color": "#01402A",
+            "altColor": "#ffffff",
+            "conferenceId": "17",
             "rank": null,
             "homeAway": "away"
           }
@@ -39574,7 +39574,7 @@
             "color": "#ceb888",
             "altColor": "#2c2a29",
             "conferenceId": "1",
-            "rank": 11,
+            "rank": 8,
             "homeAway": "away"
           }
         },
@@ -39584,8 +39584,8 @@
           "timeTbd": false,
           "week": 14,
           "seasonType": 2,
-          "name": "TBD at TBD",
-          "shortName": "TBD VS TBD",
+          "name": "Toledo Rockets at Buffalo Bulls",
+          "shortName": "TOL VS BUFF",
           "neutralSite": true,
           "conferenceGame": false,
           "venue": {
@@ -39596,28 +39596,28 @@
           "broadcast": "ESPN",
           "status": "STATUS_SCHEDULED",
           "home": {
-            "id": "-1",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
+            "id": "2084",
+            "school": "Buffalo",
+            "mascot": "Bulls",
+            "abbrev": "BUFF",
+            "displayName": "Buffalo Bulls",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2084.png",
+            "color": "#005bbb",
+            "altColor": "#ffffff",
+            "conferenceId": "15",
             "rank": null,
             "homeAway": "home"
           },
           "away": {
-            "id": "-2",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
+            "id": "2649",
+            "school": "Toledo",
+            "mascot": "Rockets",
+            "abbrev": "TOL",
+            "displayName": "Toledo Rockets",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png",
+            "color": "#0b2240",
+            "altColor": "#ffcd00",
+            "conferenceId": "15",
             "rank": null,
             "homeAway": "away"
           }
@@ -39628,8 +39628,8 @@
           "timeTbd": false,
           "week": 14,
           "seasonType": 2,
-          "name": "TBD at Georgia Bulldogs",
-          "shortName": "TBD VS UGA",
+          "name": "Texas Longhorns at Georgia Bulldogs",
+          "shortName": "TEX VS UGA",
           "neutralSite": true,
           "conferenceGame": false,
           "venue": {
@@ -39653,60 +39653,16 @@
             "homeAway": "home"
           },
           "away": {
-            "id": "-2",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
-            "rank": null,
-            "homeAway": "away"
-          }
-        },
-        {
-          "id": "401869532",
-          "date": "2026-12-06T01:00Z",
-          "timeTbd": false,
-          "week": 14,
-          "seasonType": 2,
-          "name": "TBD at TBD",
-          "shortName": "TBD @ TBD",
-          "neutralSite": false,
-          "conferenceGame": false,
-          "venue": {
-            "name": null,
-            "city": null,
-            "state": null
-          },
-          "broadcast": "ABC",
-          "status": "STATUS_SCHEDULED",
-          "home": {
-            "id": "-1",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
-            "rank": null,
-            "homeAway": "home"
-          },
-          "away": {
-            "id": "-2",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
-            "rank": null,
+            "id": "251",
+            "school": "Texas",
+            "mascot": "Longhorns",
+            "abbrev": "TEX",
+            "displayName": "Texas Longhorns",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
+            "color": "#af5c37",
+            "altColor": "#ffffff",
+            "conferenceId": "8",
+            "rank": 3,
             "homeAway": "away"
           }
         },
@@ -39716,8 +39672,8 @@
           "timeTbd": false,
           "week": 14,
           "seasonType": 2,
-          "name": "TBD at TBD",
-          "shortName": "TBD VS TBD",
+          "name": "Indiana Hoosiers at UCLA Bruins",
+          "shortName": "IU VS UCLA",
           "neutralSite": true,
           "conferenceGame": false,
           "venue": {
@@ -39728,28 +39684,72 @@
           "broadcast": "Fox",
           "status": "STATUS_SCHEDULED",
           "home": {
-            "id": "-1",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
+            "id": "26",
+            "school": "UCLA",
+            "mascot": "Bruins",
+            "abbrev": "UCLA",
+            "displayName": "UCLA Bruins",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
+            "color": "#2774ae",
+            "altColor": "#f2a900",
+            "conferenceId": "5",
+            "rank": 9,
+            "homeAway": "home"
+          },
+          "away": {
+            "id": "84",
+            "school": "Indiana",
+            "mascot": "Hoosiers",
+            "abbrev": "IU",
+            "displayName": "Indiana Hoosiers",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+            "color": "#970310",
+            "altColor": "#ffffff",
+            "conferenceId": "5",
+            "rank": 14,
+            "homeAway": "away"
+          }
+        },
+        {
+          "id": "401869532",
+          "date": "2026-12-06T01:00Z",
+          "timeTbd": false,
+          "week": 14,
+          "seasonType": 2,
+          "name": "North Texas Mean Green at UTSA Roadrunners",
+          "shortName": "UNT @ UTSA",
+          "neutralSite": false,
+          "conferenceGame": false,
+          "venue": {
+            "name": "Alamodome",
+            "city": "San Antonio",
+            "state": "TX"
+          },
+          "broadcast": "ABC",
+          "status": "STATUS_SCHEDULED",
+          "home": {
+            "id": "2636",
+            "school": "UTSA",
+            "mascot": "Roadrunners",
+            "abbrev": "UTSA",
+            "displayName": "UTSA Roadrunners",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png",
+            "color": "#0c2340",
+            "altColor": "#f15a22",
+            "conferenceId": "151",
             "rank": null,
             "homeAway": "home"
           },
           "away": {
-            "id": "-2",
-            "school": "TBD",
-            "mascot": "TBD",
-            "abbrev": "TBD",
-            "displayName": "TBD",
-            "logo": null,
-            "color": null,
-            "altColor": null,
-            "conferenceId": null,
+            "id": "249",
+            "school": "North Texas",
+            "mascot": "Mean Green",
+            "abbrev": "UNT",
+            "displayName": "North Texas Mean Green",
+            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
+            "color": "#068f33",
+            "altColor": "#ffffff",
+            "conferenceId": "151",
             "rank": null,
             "homeAway": "away"
           }
@@ -39946,8 +39946,8 @@
         },
         {
           "id": "401932016",
-          "date": "2026-12-16T17:00Z",
-          "timeTbd": true,
+          "date": "2026-12-17T00:30Z",
+          "timeTbd": false,
           "week": 1,
           "seasonType": 3,
           "name": "TBD at TBD",
@@ -39959,7 +39959,7 @@
             "city": "San Juan",
             "state": null
           },
-          "broadcast": null,
+          "broadcast": "CBSSN",
           "status": "STATUS_SCHEDULED",
           "home": {
             "id": "-1",
