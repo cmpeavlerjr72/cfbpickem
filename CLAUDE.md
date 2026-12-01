@@ -129,6 +129,14 @@ tiebreaker fix / gamecast pick-type filter (a1a0c1d).
   accumulates over every non-Week-0 week in order. StandingsTab shows a
   Regular season | Postseason toggle once a postseason week exists (defaults to
   Postseason).
+- **Season history + backups (added 2026-12-01):** final scores are NOT stored in
+  Supabase (ESPN, client-side), so history is frozen by
+  `node data/export-season-stats.mjs <season> [--archive-db]` — it grades with the real
+  `scoring.ts`, writes `backups/stats-<season>-<ts>/` (results, per-league `season.json`
+  + CSVs) and, with the flag, upserts each league's snapshot into
+  `public.season_archives` (members read via RLS; no client writes). Rerun after the
+  postseason. `node data/backup-supabase.mjs` dumps every public table to `backups/`
+  (git-ignored; never the `auth` schema — emails stay out). Both take `DB_URL` (pooler).
 - **Multi-league accounts (added 2026-08-15):** one account can belong to any number
   of pools. After sign-in, `AuthGate` resolves the account + ALL memberships; the
   league **Dashboard** (`Dashboard.tsx` on both platforms) lists leagues (tap to
